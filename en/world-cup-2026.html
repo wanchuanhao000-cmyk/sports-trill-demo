@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Cup 2026 · Sports Trill Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #f5efe7; color: #1a1611; }
+    .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-odds { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .border-subtle { border-color: #d6cfc4; }
+    .pitch-green { color: #2d5b3e; }
+    .bg-pitch { background: #2d5b3e; }
+    .card { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(156, 37, 22, 0.08); }
+  </style>
+</head>
+<body class="min-h-screen">
+
+<!-- TIER-SWITCHER — demo-mode tier switcher (inject right after <body>) -->
+<style>
+  #tier-demo-bar { font-family: 'Inter', system-ui, sans-serif; background:#1a1611; color:#f5efe7; padding:10px 16px; font-size:12px; display:flex; align-items:center; justify-content:space-between; gap:12px; position:relative; z-index:50; border-bottom:1px solid #6b5e52; }
+  #tier-demo-bar .tdb-left { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  #tier-demo-bar .tdb-tag { font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:#9c2516; font-weight:700; background:#3a1f1a; padding:3px 8px; border-radius:3px; }
+  #tier-demo-bar .tdb-label { color:#d6cfc4; }
+  #tier-demo-bar .tdb-btn { background:#9c2516; color:#f5efe7; padding:5px 12px; border-radius:4px; display:inline-flex; align-items:center; gap:6px; cursor:pointer; border:none; font-size:12px; font-weight:600; }
+  #tier-demo-bar .tdb-btn:hover { background:#7a1d11; }
+  #tier-demo-bar .tdb-hint { font-size:10px; color:#d6cfc4; font-style:italic; }
+  #tier-demo-menu { position:absolute; left:0; top:100%; margin-top:1px; width:300px; background:#1a1611; border:1px solid #6b5e52; border-radius:4px; box-shadow:0 8px 24px rgba(0,0,0,0.4); padding:4px 0; z-index:100; }
+  #tier-demo-menu.hidden { display:none; }
+  #tier-demo-menu button { display:block; width:100%; text-align:left; padding:9px 14px; background:transparent; border:0; color:#f5efe7; cursor:pointer; }
+  #tier-demo-menu button:hover { background:#3a1f1a; }
+  #tier-demo-menu .tdm-title { font-size:12px; font-weight:600; }
+  #tier-demo-menu .tdm-desc { font-size:10px; color:#d6cfc4; margin-top:1px; }
+  #tier-demo-menu .tdm-active { background:#3a1f1a; }
+  #tier-demo-menu .tdm-active::after { content:"✓"; float:right; color:#9c2516; font-weight:700; }
+  /* Tier-locked content overlay */
+  .tier-locked-overlay { position:relative; }
+  .tier-locked-overlay::before { content:""; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(245,239,231,0) 0%, rgba(245,239,231,0.95) 70%, rgba(245,239,231,1) 100%); z-index:5; pointer-events:none; border-radius:inherit; }
+  .tier-locked-cta { position:absolute; bottom:18px; left:50%; transform:translateX(-50%); z-index:6; background:#1a1611; color:#f5efe7; padding:10px 18px; border-radius:6px; font-size:12px; font-weight:600; display:inline-flex; align-items:center; gap:8px; box-shadow:0 4px 14px rgba(0,0,0,0.15); }
+  .tier-locked-cta a { color:#f5efe7; text-decoration:underline; }
+  @media (max-width: 720px) {
+    #tier-demo-bar .tdb-hint { display:none; }
+    #tier-demo-menu { width:260px; }
+  }
+</style>
+
+<div id="tier-demo-bar">
+  <div class="tdb-left">
+    <span class="tdb-tag" data-i18n="demo">Demo</span>
+    <span class="tdb-label" data-i18n="viewing-as">Viewing as:</span>
+    <div style="position:relative;">
+      <button type="button" class="tdb-btn" id="tier-demo-btn">
+        <span id="tier-demo-current">👤 Anonymous</span>
+        <span style="font-size:9px;">▼</span>
+      </button>
+      <div id="tier-demo-menu" class="hidden">
+        <button data-set-tier="anonymous"><div class="tdm-title">👤 <span data-i18n="t-anon">Anonymous</span></div><div class="tdm-desc" data-i18n="t-anon-desc">Not signed in · browsing freely</div></button>
+        <button data-set-tier="registered"><div class="tdm-title">🔓 <span data-i18n="t-reg">Registered</span> · <span data-i18n="free">Free</span></div><div class="tdm-desc" data-i18n="t-reg-desc">Email account · watchlist + basic alerts</div></button>
+        <button data-set-tier="connected"><div class="tdm-title">🔗 <span data-i18n="t-conn">Connected</span> · <span data-i18n="free">Free</span></div><div class="tdm-desc" data-i18n="t-conn-desc">X + wallet linked · Feed Audit unlocked</div></button>
+        <button data-set-tier="pro-lite"><div class="tdm-title">⭐ <span data-i18n="t-prolite">Pro Lite</span> · $9/mo</div><div class="tdm-desc" data-i18n="t-prolite-desc">Full call history · multi-KOL alerts · trends</div></button>
+        <button data-set-tier="pro"><div class="tdm-title">💎 <span data-i18n="t-pro">Pro</span> · $25/mo</div><div class="tdm-desc" data-i18n="t-pro-desc">Trill Indices · DD reports · holdings overlap</div></button>
+      </div>
+    </div>
+  </div>
+  <div class="tdb-hint" data-i18n="hint">Same URL — content visibility changes by tier</div>
+</div>
+
+<script>
+(function(){
+  var TIERS = ['anonymous','registered','connected','pro-lite','pro'];
+  var LABELS = {
+    en: { anonymous:'👤 Anonymous', registered:'🔓 Registered', connected:'🔗 Connected', 'pro-lite':'⭐ Pro Lite', pro:'💎 Pro' },
+    zh: { anonymous:'👤 未登录', registered:'🔓 已注册', connected:'🔗 已连接', 'pro-lite':'⭐ Pro Lite', pro:'💎 Pro' }
+  };
+  var I18N = {
+    en: { 'demo':'Demo', 'viewing-as':'Viewing as:', 't-anon':'Anonymous', 't-reg':'Registered', 't-conn':'Connected', 't-prolite':'Pro Lite', 't-pro':'Pro', 'free':'Free', 't-anon-desc':'Not signed in · browsing freely', 't-reg-desc':'Email account · watchlist + basic alerts', 't-conn-desc':'X + wallet linked · Feed Audit unlocked', 't-prolite-desc':'Full call history · multi-KOL alerts · trends', 't-pro-desc':'Trill Indices · DD reports · holdings overlap', 'hint':'Same URL — content visibility changes by tier' },
+    zh: { 'demo':'演示模式', 'viewing-as':'当前视角:', 't-anon':'未登录', 't-reg':'已注册', 't-conn':'已连接', 't-prolite':'Pro Lite', 't-pro':'Pro', 'free':'免费', 't-anon-desc':'未登录 · 自由浏览', 't-reg-desc':'邮箱账号 · watchlist + 基础提醒', 't-conn-desc':'X + 钱包已连接 · Feed Audit 解锁', 't-prolite-desc':'完整 call 历史 · 多 KOL 提醒 · 趋势线', 't-pro-desc':'Trill Indices · DD 报告 · 持仓 overlap', 'hint':'同一 URL — 不同 tier 看到不同内容' }
+  };
+  var lang = (document.documentElement.lang || 'en').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+  var i18n = I18N[lang]; var labels = LABELS[lang];
+
+  // i18n labels
+  document.querySelectorAll('#tier-demo-bar [data-i18n], #tier-demo-menu [data-i18n]').forEach(function(el){
+    var k = el.getAttribute('data-i18n');
+    if (i18n[k] !== undefined) el.textContent = i18n[k];
+  });
+
+  function applyTier(tier) {
+    if (TIERS.indexOf(tier) < 0) tier = 'anonymous';
+    var cur = TIERS.indexOf(tier);
+    document.documentElement.setAttribute('data-tier', tier);
+    document.getElementById('tier-demo-current').textContent = labels[tier];
+    // min-tier
+    document.querySelectorAll('[data-min-tier]').forEach(function(el){
+      var v = el.getAttribute('data-min-tier');
+      var idx = TIERS.indexOf(v);
+      el.style.display = (cur >= idx) ? '' : 'none';
+    });
+    // max-tier
+    document.querySelectorAll('[data-max-tier]').forEach(function(el){
+      var v = el.getAttribute('data-max-tier');
+      var idx = TIERS.indexOf(v);
+      el.style.display = (cur <= idx) ? '' : 'none';
+    });
+    // only-tier (comma list)
+    document.querySelectorAll('[data-only-tier]').forEach(function(el){
+      var allowed = el.getAttribute('data-only-tier').split(',').map(function(s){return s.trim();});
+      el.style.display = (allowed.indexOf(tier) >= 0) ? '' : 'none';
+    });
+    // mark active
+    document.querySelectorAll('#tier-demo-menu button').forEach(function(b){
+      b.classList.toggle('tdm-active', b.getAttribute('data-set-tier') === tier);
+    });
+  }
+
+  var saved = (typeof localStorage !== 'undefined' && localStorage.getItem('trill-demo-tier')) || 'anonymous';
+  applyTier(saved);
+
+  var btn = document.getElementById('tier-demo-btn');
+  var menu = document.getElementById('tier-demo-menu');
+  btn.addEventListener('click', function(e){ e.stopPropagation(); menu.classList.toggle('hidden'); });
+  document.addEventListener('click', function(){ menu.classList.add('hidden'); });
+  menu.addEventListener('click', function(e){
+    var t = e.target.closest('[data-set-tier]');
+    if (!t) return;
+    var newTier = t.getAttribute('data-set-tier');
+    try { localStorage.setItem('trill-demo-tier', newTier); } catch(_) {}
+    applyTier(newTier);
+    menu.classList.add('hidden');
+  });
+})();
+</script>
+<!-- /TIER-SWITCHER -->
+
+
+  <nav class="border-b border-subtle bg-[#f5efe7]/95 backdrop-blur sticky top-0 z-10">
+    <div class="max-w-6xl mx-auto px-8 py-4 flex items-center justify-between">
+      <div class="flex items-baseline gap-2">
+        <a href="index.html" class="font-serif text-2xl text-[#9c2516] tracking-tight">Trill</a>
+        <span class="text-[10px] uppercase tracking-widest text-[#6b5e52]">Sports</span>
+      </div>
+      <div class="flex items-center gap-1 text-sm">
+        <a href="index.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">Home</a>
+        <a href="stars.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">Sports Stars</a>
+        <a href="world-cup-2026.html" class="px-3 py-1.5 text-[#1a1611] font-semibold border-b-2 border-[#9c2516]">World Cup 2026</a>
+        <a href="dimensions.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">Dimensions</a>
+        <a href="feed-audit.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">Audit</a>
+        <div class="relative" data-trill-dropdown>
+          <button type="button" data-trill-dropdown-btn class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611] flex items-center gap-1">More <span class="text-[10px]">▼</span></button>
+          <div data-trill-dropdown-menu class="hidden absolute right-0 top-full mt-1 w-56 bg-[#f5efe7] border border-subtle rounded-lg shadow-lg z-20 py-1">
+            <a href="guide-best-calls-euro.html" class="block px-4 py-2 text-sm text-[#1a1611] hover:bg-[#ebe3d4]">Sports Trill Guide</a>
+            <a href="player-messi.html" class="block px-4 py-2 text-sm text-[#1a1611] hover:bg-[#ebe3d4]">Players & Teams</a>
+            <div class="border-t border-subtle my-1"></div>
+            <a href="methodology.html" class="block px-4 py-2 text-sm text-[#1a1611] hover:bg-[#ebe3d4]">Methodology</a>
+            <a href="about.html" class="block px-4 py-2 text-sm text-[#1a1611] hover:bg-[#ebe3d4]">About Sports Trill</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>(function(){var w=document.currentScript.parentElement.querySelector('[data-trill-dropdown]');if(!w)return;var b=w.querySelector('[data-trill-dropdown-btn]'),m=w.querySelector('[data-trill-dropdown-menu]');b.addEventListener('click',function(e){e.stopPropagation();m.classList.toggle('hidden')});document.addEventListener('click',function(e){if(!w.contains(e.target))m.classList.add('hidden')});})();</script>
+  </nav>
+
+  <header class="bg-pitch text-[#f5efe7]">
+    <div class="max-w-6xl mx-auto px-8 py-16">
+      <p class="text-[10px] uppercase tracking-widest text-[#d6cfc4] mb-3 font-semibold">🏆 The Anchor Event</p>
+      <h1 class="font-serif text-6xl tracking-tight mb-4 leading-tight">World Cup 2026 · The Guide</h1>
+      <p class="font-serif italic text-xl text-[#d6cfc4] max-w-3xl mb-6">Every credible voice has a World Cup take. The Sports Trill Guide indexes who's on record, what they've predicted, and how it's resolving — match by match, from Group Stage through the Final.</p>
+
+      <div class="grid grid-cols-4 gap-4 mt-8">
+        <div class="border-l-2 border-[#9c2516] pl-3">
+          <p class="text-[10px] uppercase tracking-widest text-[#d6cfc4] mb-1">Voices on record</p>
+          <p class="font-odds text-3xl text-[#f5efe7]">28</p>
+          <p class="text-[10px] text-[#d6cfc4]">Three-Star with active predictions</p>
+        </div>
+        <div class="border-l-2 border-[#9c2516] pl-3">
+          <p class="text-[10px] uppercase tracking-widest text-[#d6cfc4] mb-1">Predictions logged</p>
+          <p class="font-odds text-3xl text-[#f5efe7]">147</p>
+          <p class="text-[10px] text-[#d6cfc4]">Timestamped before kick-off</p>
+        </div>
+        <div class="border-l-2 border-[#9c2516] pl-3">
+          <p class="text-[10px] uppercase tracking-widest text-[#d6cfc4] mb-1">Matches covered</p>
+          <p class="font-odds text-3xl text-[#f5efe7]">104</p>
+          <p class="text-[10px] text-[#d6cfc4]">Full WC2026 fixture list</p>
+        </div>
+        <div class="border-l-2 border-[#9c2516] pl-3">
+          <p class="text-[10px] uppercase tracking-widest text-[#d6cfc4] mb-1">Tournament starts</p>
+          <p class="font-odds text-3xl text-[#f5efe7]">17d</p>
+          <p class="text-[10px] text-[#d6cfc4]">Mexico-Canada-USA · June 14</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-8 py-12">
+
+    <!-- Top 8 voices to follow for WC2026 -->
+    <section class="mb-14">
+      <div class="flex items-baseline justify-between mb-6 pb-3 border-b border-subtle">
+        <div>
+          <p class="text-[10px] uppercase tracking-widest text-[#9c2516] font-semibold">Read first</p>
+          <h2 class="font-serif text-3xl tracking-tight">8 Three-Star voices to follow for World Cup 2026</h2>
+        </div>
+        <a href="stars.html" class="text-xs text-[#9c2516] hover:underline">Full directory →</a>
+      </div>
+      <p class="text-sm text-[#6b5e52] italic mb-6">Sentinel-evaluated voices with active, dated World Cup 2026 predictions on record. Ranked by composite within their Distinguished dimensions.</p>
+
+      <div class="grid grid-cols-2 gap-5">
+        <a href="voice-xg-oracle.html" class="card block border border-subtle rounded-lg p-5 bg-[#fef4e8]">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-full bg-[#9c2516] flex items-center justify-center font-serif font-bold text-[#f5efe7]">X</div>
+            <div class="flex-1">
+              <div class="flex items-baseline gap-2 mb-1"><h3 class="font-serif text-xl">@xg_oracle</h3><span class="font-mono text-[#9c2516] text-sm">★★★</span></div>
+              <p class="text-[11px] text-[#6b5e52] mb-2">Quant betting · 14 WC2026 predictions on record</p>
+              <p class="text-xs text-[#1a1611]"><strong class="text-[#9c2516]">Active call:</strong> Argentina SF, Brazil out before SF · stake 2u · posted May 15</p>
+            </div>
+          </div>
+        </a>
+        <a href="voice-tactical-jonathan.html" class="card block border border-subtle rounded-lg p-5 bg-[#fef4e8]">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-full bg-[#9c2516] flex items-center justify-center font-serif font-bold text-[#f5efe7]">J</div>
+            <div class="flex-1">
+              <div class="flex items-baseline gap-2 mb-1"><h3 class="font-serif text-xl">@tactical_jonathan</h3><span class="font-mono text-[#9c2516] text-sm">★★★</span></div>
+              <p class="text-[11px] text-[#6b5e52] mb-2">Tactical analyst · primer-style coverage</p>
+              <p class="text-xs text-[#1a1611]"><strong class="text-[#9c2516]">Active piece:</strong> Group D tactical preview — France's pressing trigger reset · 6,800 words</p>
+            </div>
+          </div>
+        </a>
+        <a href="stars.html" class="card block border border-subtle rounded-lg p-5 bg-[#fef4e8]">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-full bg-[#9c2516] flex items-center justify-center font-serif font-bold text-[#f5efe7]">A</div>
+            <div class="flex-1">
+              <div class="flex items-baseline gap-2 mb-1"><h3 class="font-serif text-xl">@anya_xg</h3><span class="font-mono text-[#9c2516] text-sm">★★★</span></div>
+              <p class="text-[11px] text-[#6b5e52] mb-2">Stats / xG · goalkeeper-form model</p>
+              <p class="text-xs text-[#1a1611]"><strong class="text-[#9c2516]">Active call:</strong> Italy keeper-error regression · expect 1+ keeper mistake per group game</p>
+            </div>
+          </div>
+        </a>
+        <a href="stars.html" class="card block border border-subtle rounded-lg p-5 bg-[#fef4e8]">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-full bg-[#9c2516] flex items-center justify-center font-serif font-bold text-[#f5efe7]">S</div>
+            <div class="flex-1">
+              <div class="flex items-baseline gap-2 mb-1"><h3 class="font-serif text-xl">@stoppage_tomás</h3><span class="font-mono text-[#9c2516] text-sm">★★★</span></div>
+              <p class="text-[11px] text-[#6b5e52] mb-2">In-play / live analyst</p>
+              <p class="text-xs text-[#1a1611]"><strong class="text-[#9c2516]">Note:</strong> Live-stream commentary during all KO games · 8% in-play ROI</p>
+            </div>
+          </div>
+        </a>
+        <a href="stars.html" class="card block border border-subtle rounded-lg p-5 bg-[#fef4e8]">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-full bg-[#9c2516] flex items-center justify-center font-serif font-bold text-[#f5efe7]">M</div>
+            <div class="flex-1">
+              <div class="flex items-baseline gap-2 mb-1"><h3 class="font-serif text-xl">@midblock_maya</h3><span class="font-mono text-[#9c2516] text-sm">★★★</span></div>
+              <p class="text-[11px] text-[#6b5e52] mb-2">Coaching schemes · ex-staff</p>
+              <p class="text-xs text-[#1a1611]"><strong class="text-[#9c2516]">Active piece:</strong> Why Group B is the most strategically interesting · scheme matrix</p>
+            </div>
+          </div>
+        </a>
+        <a href="stars.html" class="card block border border-subtle rounded-lg p-5 bg-[#fef4e8]">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-full bg-[#9c2516] flex items-center justify-center font-serif font-bold text-[#f5efe7]">R</div>
+            <div class="flex-1">
+              <div class="flex items-baseline gap-2 mb-1"><h3 class="font-serif text-xl">@route_one_rhea</h3><span class="font-mono text-[#9c2516] text-sm">★★★</span></div>
+              <p class="text-[11px] text-[#6b5e52] mb-2">Set pieces · corner archive</p>
+              <p class="text-xs text-[#1a1611]"><strong class="text-[#9c2516]">Active call:</strong> 22% of WC2026 group-stage goals from set pieces · model prediction</p>
+            </div>
+          </div>
+        </a>
+        <a href="stars.html" class="card block border border-subtle rounded-lg p-5 bg-[#fef4e8]">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-full bg-[#9c2516] flex items-center justify-center font-serif font-bold text-[#f5efe7]">D</div>
+            <div class="flex-1">
+              <div class="flex items-baseline gap-2 mb-1"><h3 class="font-serif text-xl">@derby_kasun</h3><span class="font-mono text-[#9c2516] text-sm">★★★</span></div>
+              <p class="text-[11px] text-[#6b5e52] mb-2">South American football specialist</p>
+              <p class="text-xs text-[#1a1611]"><strong class="text-[#9c2516]">Active piece:</strong> Why Brazil's keeper rotation is the silent crisis · 2,400 words</p>
+            </div>
+          </div>
+        </a>
+        <a href="stars.html" class="card block border border-subtle rounded-lg p-5 bg-[#fef4e8]">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-full bg-[#9c2516] flex items-center justify-center font-serif font-bold text-[#f5efe7]">N</div>
+            <div class="flex-1">
+              <div class="flex items-baseline gap-2 mb-1"><h3 class="font-serif text-xl">@nordic_nils</h3><span class="font-mono text-[#9c2516] text-sm">★★★</span></div>
+              <p class="text-[11px] text-[#6b5e52] mb-2">European tournament historian</p>
+              <p class="text-xs text-[#1a1611]"><strong class="text-[#9c2516]">Active piece:</strong> Pattern matching WC2026 to 1990 / 2006 · the European-dominant tournament thesis</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Group Stage prediction tracker -->
+    <section class="mb-14">
+      <div class="flex items-baseline justify-between mb-6 pb-3 border-b border-subtle">
+        <div>
+          <p class="text-[10px] uppercase tracking-widest text-[#9c2516] font-semibold">Group stage · prediction tracker</p>
+          <h2 class="font-serif text-3xl tracking-tight">What credible voices are calling, group by group</h2>
+        </div>
+        <span class="text-xs text-[#6b5e52] italic">All predictions timestamped before kick-off · resolved by FIFA result</span>
+      </div>
+
+      <div class="space-y-5">
+
+        <!-- Group A -->
+        <div class="border border-subtle rounded-lg p-5">
+          <div class="flex items-baseline justify-between mb-4">
+            <div>
+              <p class="text-[10px] uppercase tracking-widest text-[#2d5b3e] font-semibold">Group A</p>
+              <h3 class="font-serif text-2xl">Mexico · Argentina · Croatia · Egypt</h3>
+            </div>
+            <span class="text-[10px] uppercase tracking-widest text-[#6b5e52]">3 voices on record</span>
+          </div>
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-[11px] uppercase tracking-widest text-[#6b5e52] border-b border-subtle">
+                <th class="text-left py-2 font-semibold">Voice</th>
+                <th class="text-left font-semibold">Top of group</th>
+                <th class="text-left font-semibold">Best bet</th>
+                <th class="text-right font-semibold font-odds">Stake</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#d6cfc4]">
+              <tr class="py-3">
+                <td class="py-3"><span class="font-semibold">@xg_oracle</span> <span class="font-mono text-[#9c2516] text-xs">★★★</span></td>
+                <td>Argentina (consensus)</td>
+                <td class="italic text-[#1a1611]">Egypt to qualify · value at 2.40 / +140</td>
+                <td class="text-right font-odds">1.5u</td>
+              </tr>
+              <tr>
+                <td class="py-3"><span class="font-semibold">@derby_kasun</span> <span class="font-mono text-[#9c2516] text-xs">★★★</span></td>
+                <td>Argentina</td>
+                <td class="italic text-[#1a1611]">Croatia 2nd · over 1.5 goals each Croatia match</td>
+                <td class="text-right font-odds">1u</td>
+              </tr>
+              <tr>
+                <td class="py-3"><span class="font-semibold">@stoppage_tomás</span> <span class="font-mono text-[#9c2516] text-xs">★★★</span></td>
+                <td>Argentina</td>
+                <td class="italic text-[#1a1611]">Group A scoring under expectation · totals fade</td>
+                <td class="text-right font-odds">2u</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Group B -->
+        <div class="border border-subtle rounded-lg p-5">
+          <div class="flex items-baseline justify-between mb-4">
+            <div>
+              <p class="text-[10px] uppercase tracking-widest text-[#2d5b3e] font-semibold">Group B</p>
+              <h3 class="font-serif text-2xl">Brazil · Germany · Senegal · Australia</h3>
+            </div>
+            <span class="text-[10px] uppercase tracking-widest text-[#6b5e52]">5 voices on record · contentious group</span>
+          </div>
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-[11px] uppercase tracking-widest text-[#6b5e52] border-b border-subtle">
+                <th class="text-left py-2 font-semibold">Voice</th>
+                <th class="text-left font-semibold">Top of group</th>
+                <th class="text-left font-semibold">Best bet</th>
+                <th class="text-right font-semibold font-odds">Stake</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#d6cfc4]">
+              <tr>
+                <td class="py-3"><span class="font-semibold">@xg_oracle</span> <span class="font-mono text-[#9c2516] text-xs">★★★</span></td>
+                <td class="text-[#9c2516] font-semibold">Germany (contrarian)</td>
+                <td class="italic text-[#1a1611]">Brazil to lose 1 group game</td>
+                <td class="text-right font-odds">1.5u</td>
+              </tr>
+              <tr>
+                <td class="py-3"><span class="font-semibold">@derby_kasun</span> <span class="font-mono text-[#9c2516] text-xs">★★★</span></td>
+                <td class="text-[#9c2516] font-semibold">Germany (contrarian)</td>
+                <td class="italic text-[#1a1611]">Brazil keeper to concede 4+ in group</td>
+                <td class="text-right font-odds">2u</td>
+              </tr>
+              <tr>
+                <td class="py-3"><span class="font-semibold">@midblock_maya</span> <span class="font-mono text-[#9c2516] text-xs">★★★</span></td>
+                <td>Brazil (consensus)</td>
+                <td class="italic text-[#1a1611]">Germany 2nd · Senegal scares</td>
+                <td class="text-right font-odds">1u</td>
+              </tr>
+              <tr>
+                <td class="py-3"><span class="font-semibold">@nordic_nils</span> <span class="font-mono text-[#9c2516] text-xs">★★★</span></td>
+                <td class="text-[#9c2516] font-semibold">Germany (contrarian)</td>
+                <td class="italic text-[#1a1611]">Senegal upset · over 2.5 goals</td>
+                <td class="text-right font-odds">0.5u</td>
+              </tr>
+              <tr>
+                <td class="py-3"><span class="font-semibold">@route_one_rhea</span> <span class="font-mono text-[#9c2516] text-xs">★★★</span></td>
+                <td>Brazil</td>
+                <td class="italic text-[#1a1611]">Group B leads tournament in set-piece goals</td>
+                <td class="text-right font-odds">1u</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="text-[11px] text-[#9c2516] italic mt-3">📍 Three of four Three-Star voices are going contrarian against Brazil. This is the kind of consensus split the Guide is designed to surface.</p>
+        </div>
+
+        <!-- Groups C-H summary -->
+        <div class="border border-dashed border-subtle rounded-lg p-5 text-center">
+          <p class="text-sm text-[#6b5e52] italic">Groups C–H detailed views available once members sign in.</p>
+          <a data-max-tier="anonymous" href="#" class="inline-block mt-3 px-5 py-2 bg-[#9c2516] text-[#f5efe7] text-xs font-semibold rounded">Create free account</a>
+          <a data-min-tier="registered" href="#" class="inline-block mt-3 px-5 py-2 bg-[#9c2516] text-[#f5efe7] text-xs font-semibold rounded">Expand all groups</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Voice consensus visualization -->
+    <section class="mb-14">
+      <div class="flex items-baseline justify-between mb-6 pb-3 border-b border-subtle">
+        <div>
+          <p class="text-[10px] uppercase tracking-widest text-[#9c2516] font-semibold">Voice consensus map</p>
+          <h2 class="font-serif text-3xl tracking-tight">Where Three-Star voices agree (and don't)</h2>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-6">
+        <div class="border border-subtle rounded-lg p-5 bg-[#ebe3d4]/40">
+          <p class="text-[10px] uppercase tracking-widest text-pitch-green font-semibold mb-2" style="color:#2d5b3e">High consensus · low edge</p>
+          <h3 class="font-serif text-xl mb-3">Argentina to reach SF</h3>
+          <div class="space-y-1.5 text-xs">
+            <div class="flex justify-between border-b border-subtle/50 pb-1"><span>Voices agreeing</span><span class="font-odds font-semibold">22 of 28</span></div>
+            <div class="flex justify-between border-b border-subtle/50 pb-1"><span>Implied probability</span><span class="font-odds">62%</span></div>
+            <div class="flex justify-between"><span>Market odds</span><span class="font-odds">1.85 (54%)</span></div>
+          </div>
+          <p class="text-[11px] text-[#6b5e52] italic mt-3">Voice consensus runs above market · positive sentiment but moderate value left.</p>
+        </div>
+        <div class="border border-subtle rounded-lg p-5 bg-[#fef4e8]">
+          <p class="text-[10px] uppercase tracking-widest text-[#9c2516] font-semibold mb-2">Contrarian cluster · high edge</p>
+          <h3 class="font-serif text-xl mb-3">Brazil to exit before SF</h3>
+          <div class="space-y-1.5 text-xs">
+            <div class="flex justify-between border-b border-subtle/50 pb-1"><span>Voices on record</span><span class="font-odds font-semibold">11 of 28</span></div>
+            <div class="flex justify-between border-b border-subtle/50 pb-1"><span>Implied probability</span><span class="font-odds">39%</span></div>
+            <div class="flex justify-between"><span>Market odds</span><span class="font-odds">3.80 (26%)</span></div>
+          </div>
+          <p class="text-[11px] text-[#9c2516] italic mt-3">11 distinguished voices read Brazil's keeper situation as fragile · market hasn't priced this.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pro: live in-play tracker -->
+    <section data-only-tier="pro" class="mb-14 bg-pitch text-[#f5efe7] rounded-lg p-8">
+      <p class="text-[10px] uppercase tracking-widest text-[#9c2516] font-semibold mb-2">💎 Pro · Live in-play feed</p>
+      <h2 class="font-serif text-3xl tracking-tight mb-4">Tournament window · live voices · live odds</h2>
+      <p class="text-sm text-[#d6cfc4] mb-6">During matches, Pro members get a side-by-side stream of: live market odds, what Three-Star voices are saying in real time, and the running tally of which voices are getting kick-off-to-FT calls right.</p>
+      <div class="bg-[#1a1611]/60 rounded p-4">
+        <p class="text-[11px] uppercase tracking-widest text-[#9c2516] mb-2">Sample · USA vs. Mexico · second half</p>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between border-b border-[#6b5e52]/30 pb-1"><span class="text-[#f5efe7]">@stoppage_tomás (61')</span><span class="text-[#d6cfc4] italic">"USA xG plateauing · expect Mexico second-half lift"</span></div>
+          <div class="flex justify-between border-b border-[#6b5e52]/30 pb-1"><span class="text-[#f5efe7]">@xg_oracle (68')</span><span class="text-[#d6cfc4] italic">"Live odds on Mexico draw moved from 4.0 to 3.4 · still value"</span></div>
+          <div class="flex justify-between"><span class="text-[#f5efe7]">Final · 1–1</span><span class="font-odds text-[#f5efe7]">2 of 2 calls correct</span></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-subtle py-10 mt-12 bg-[#1a1611] text-[#d6cfc4]">
+    <div class="max-w-6xl mx-auto px-8">
+      <div class="flex items-baseline justify-between mb-4">
+        <div class="flex items-baseline gap-2">
+          <a href="index.html" class="font-serif text-xl text-[#f5efe7]">Trill</a>
+          <span class="text-[10px] uppercase tracking-widest text-[#9c2516]">Sports</span>
+        </div>
+        <div class="flex gap-5 text-xs">
+          <a href="methodology.html" class="hover:text-[#f5efe7]">Methodology</a>
+          <a href="about.html" class="hover:text-[#f5efe7]">About</a>
+        </div>
+      </div>
+      <p class="text-[11px] italic">Sports Trill predictions are editorial coverage of evaluated voices. Nothing here is betting advice. Bet responsibly.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

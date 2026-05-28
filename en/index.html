@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sports Trill · The Michelin Guide for Sports Voices</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #f5efe7; color: #1a1611; }
+    .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-odds { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .border-subtle { border-color: #d6cfc4; }
+    .pitch-green { color: #2d5b3e; }
+    .bg-pitch { background: #2d5b3e; }
+    .card { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(156, 37, 22, 0.08); }
+  </style>
+</head>
+<body class="min-h-screen">
+
+<!-- TIER-SWITCHER — demo-mode tier switcher (inject right after <body>) -->
+<style>
+  #tier-demo-bar { font-family: 'Inter', system-ui, sans-serif; background:#1a1611; color:#f5efe7; padding:10px 16px; font-size:12px; display:flex; align-items:center; justify-content:space-between; gap:12px; position:relative; z-index:50; border-bottom:1px solid #6b5e52; }
+  #tier-demo-bar .tdb-left { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  #tier-demo-bar .tdb-tag { font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:#9c2516; font-weight:700; background:#3a1f1a; padding:3px 8px; border-radius:3px; }
+  #tier-demo-bar .tdb-label { color:#d6cfc4; }
+  #tier-demo-bar .tdb-btn { background:#9c2516; color:#f5efe7; padding:5px 12px; border-radius:4px; display:inline-flex; align-items:center; gap:6px; cursor:pointer; border:none; font-size:12px; font-weight:600; }
+  #tier-demo-bar .tdb-btn:hover { background:#7a1d11; }
+  #tier-demo-bar .tdb-hint { font-size:10px; color:#d6cfc4; font-style:italic; }
+  #tier-demo-menu { position:absolute; left:0; top:100%; margin-top:1px; width:300px; background:#1a1611; border:1px solid #6b5e52; border-radius:4px; box-shadow:0 8px 24px rgba(0,0,0,0.4); padding:4px 0; z-index:100; }
+  #tier-demo-menu.hidden { display:none; }
+  #tier-demo-menu button { display:block; width:100%; text-align:left; padding:9px 14px; background:transparent; border:0; color:#f5efe7; cursor:pointer; }
+  #tier-demo-menu button:hover { background:#3a1f1a; }
+  #tier-demo-menu .tdm-title { font-size:12px; font-weight:600; }
+  #tier-demo-menu .tdm-desc { font-size:10px; color:#d6cfc4; margin-top:1px; }
+  #tier-demo-menu .tdm-active { background:#3a1f1a; }
+  #tier-demo-menu .tdm-active::after { content:"✓"; float:right; color:#9c2516; font-weight:700; }
+  /* Tier-locked content overlay */
+  .tier-locked-overlay { position:relative; }
+  .tier-locked-overlay::before { content:""; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(245,239,231,0) 0%, rgba(245,239,231,0.95) 70%, rgba(245,239,231,1) 100%); z-index:5; pointer-events:none; border-radius:inherit; }
+  .tier-locked-cta { position:absolute; bottom:18px; left:50%; transform:translateX(-50%); z-index:6; background:#1a1611; color:#f5efe7; padding:10px 18px; border-radius:6px; font-size:12px; font-weight:600; display:inline-flex; align-items:center; gap:8px; box-shadow:0 4px 14px rgba(0,0,0,0.15); }
+  .tier-locked-cta a { color:#f5efe7; text-decoration:underline; }
+  @media (max-width: 720px) {
+    #tier-demo-bar .tdb-hint { display:none; }
+    #tier-demo-menu { width:260px; }
+  }
+</style>
+
+<div id="tier-demo-bar">
+  <div class="tdb-left">
+    <span class="tdb-tag" data-i18n="demo">Demo</span>
+    <span class="tdb-label" data-i18n="viewing-as">Viewing as:</span>
+    <div style="position:relative;">
+      <button type="button" class="tdb-btn" id="tier-demo-btn">
+        <span id="tier-demo-current">👤 Anonymous</span>
+        <span style="font-size:9px;">▼</span>
+      </button>
+      <div id="tier-demo-menu" class="hidden">
+        <button data-set-tier="anonymous"><div class="tdm-title">👤 <span data-i18n="t-anon">Anonymous</span></div><div class="tdm-desc" data-i18n="t-anon-desc">Not signed in · browsing freely</div></button>
+        <button data-set-tier="registered"><div class="tdm-title">🔓 <span data-i18n="t-reg">Registered</span> · <span data-i18n="free">Free</span></div><div class="tdm-desc" data-i18n="t-reg-desc">Email account · watchlist + basic alerts</div></button>
+        <button data-set-tier="connected"><div class="tdm-title">🔗 <span data-i18n="t-conn">Connected</span> · <span data-i18n="free">Free</span></div><div class="tdm-desc" data-i18n="t-conn-desc">X + wallet linked · Feed Audit unlocked</div></button>
+        <button data-set-tier="pro-lite"><div class="tdm-title">⭐ <span data-i18n="t-prolite">Pro Lite</span> · $9/mo</div><div class="tdm-desc" data-i18n="t-prolite-desc">Full call history · multi-KOL alerts · trends</div></button>
+        <button data-set-tier="pro"><div class="tdm-title">💎 <span data-i18n="t-pro">Pro</span> · $25/mo</div><div class="tdm-desc" data-i18n="t-pro-desc">Trill Indices · DD reports · holdings overlap</div></button>
+      </div>
+    </div>
+  </div>
+  <div class="tdb-hint" data-i18n="hint">Same URL — content visibility changes by tier</div>
+</div>
+
+<script>
+(function(){
+  var TIERS = ['anonymous','registered','connected','pro-lite','pro'];
+  var LABELS = {
+    en: { anonymous:'👤 Anonymous', registered:'🔓 Registered', connected:'🔗 Connected', 'pro-lite':'⭐ Pro Lite', pro:'💎 Pro' },
+    zh: { anonymous:'👤 未登录', registered:'🔓 已注册', connected:'🔗 已连接', 'pro-lite':'⭐ Pro Lite', pro:'💎 Pro' }
+  };
+  var I18N = {
+    en: { 'demo':'Demo', 'viewing-as':'Viewing as:', 't-anon':'Anonymous', 't-reg':'Registered', 't-conn':'Connected', 't-prolite':'Pro Lite', 't-pro':'Pro', 'free':'Free', 't-anon-desc':'Not signed in · browsing freely', 't-reg-desc':'Email account · watchlist + basic alerts', 't-conn-desc':'X + wallet linked · Feed Audit unlocked', 't-prolite-desc':'Full call history · multi-KOL alerts · trends', 't-pro-desc':'Trill Indices · DD reports · holdings overlap', 'hint':'Same URL — content visibility changes by tier' },
+    zh: { 'demo':'演示模式', 'viewing-as':'当前视角:', 't-anon':'未登录', 't-reg':'已注册', 't-conn':'已连接', 't-prolite':'Pro Lite', 't-pro':'Pro', 'free':'免费', 't-anon-desc':'未登录 · 自由浏览', 't-reg-desc':'邮箱账号 · watchlist + 基础提醒', 't-conn-desc':'X + 钱包已连接 · Feed Audit 解锁', 't-prolite-desc':'完整 call 历史 · 多 KOL 提醒 · 趋势线', 't-pro-desc':'Trill Indices · DD 报告 · 持仓 overlap', 'hint':'同一 URL — 不同 tier 看到不同内容' }
+  };
+  var lang = (document.documentElement.lang || 'en').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+  var i18n = I18N[lang]; var labels = LABELS[lang];
+
+  // i18n labels
+  document.querySelectorAll('#tier-demo-bar [data-i18n], #tier-demo-menu [data-i18n]').forEach(function(el){
+    var k = el.getAttribute('data-i18n');
+    if (i18n[k] !== undefined) el.textContent = i18n[k];
+  });
+
+  function applyTier(tier) {
+    if (TIERS.indexOf(tier) < 0) tier = 'anonymous';
+    var cur = TIERS.indexOf(tier);
+    document.documentElement.setAttribute('data-tier', tier);
+    document.getElementById('tier-demo-current').textContent = labels[tier];
+    // min-tier
+    document.querySelectorAll('[data-min-tier]').forEach(function(el){
+      var v = el.getAttribute('data-min-tier');
+      var idx = TIERS.indexOf(v);
+      el.style.display = (cur >= idx) ? '' : 'none';
+    });
+    // max-tier
+    document.querySelectorAll('[data-max-tier]').forEach(function(el){
+      var v = el.getAttribute('data-max-tier');
+      var idx = TIERS.indexOf(v);
+      el.style.display = (cur <= idx) ? '' : 'none';
+    });
+    // only-tier (comma list)
+    document.querySelectorAll('[data-only-tier]').forEach(function(el){
+      var allowed = el.getAttribute('data-only-tier').split(',').map(function(s){return s.trim();});
+      el.style.display = (allowed.indexOf(tier) >= 0) ? '' : 'none';
+    });
+    // mark active
+    document.querySelectorAll('#tier-demo-menu button').forEach(function(b){
+      b.classList.toggle('tdm-active', b.getAttribute('data-set-tier') === tier);
+    });
+  }
+
+  var saved = (typeof localStorage !== 'undefined' && localStorage.getItem('trill-demo-tier')) || 'anonymous';
+  applyTier(saved);
+
+  var btn = document.getElementById('tier-demo-btn');
+  var menu = document.getElementById('tier-demo-menu');
+  btn.addEventListener('click', function(e){ e.stopPropagation(); menu.classList.toggle('hidden'); });
+  document.addEventListener('click', function(){ menu.classList.add('hidden'); });
+  menu.addEventListener('click', function(e){
+    var t = e.target.closest('[data-set-tier]');
+    if (!t) return;
+    var newTier = t.getAttribute('data-set-tier');
+    try { localStorage.setItem('trill-demo-tier', newTier); } catch(_) {}
+    applyTier(newTier);
+    menu.classList.add('hidden');
+  });
+})();
+</script>
+<!-- /TIER-SWITCHER -->
+
+
+  <nav class="border-b border-subtle bg-[#f5efe7]/95 backdrop-blur sticky top-0 z-10">
+    <div class="max-w-6xl mx-auto px-8 py-4 flex items-center justify-between">
+      <div class="flex items-baseline gap-2">
+        <a href="index.html" class="font-serif text-2xl text-[#9c2516] tracking-tight">Trill</a>
+        <span class="text-[10px] uppercase tracking-widest text-[#6b5e52]">Sports</span>
+      </div>
+      <div class="flex items-center gap-1 text-sm">
+        <a href="index.html" class="px-3 py-1.5 text-[#1a1611] font-semibold border-b-2 border-[#9c2516]">Home</a>
+        <a href="stars.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">Sports Stars</a>
+        <a href="world-cup-2026.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">World Cup 2026</a>
+        <a href="dimensions.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">Dimensions</a>
+        <a href="feed-audit.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">Audit</a>
+        <div class="relative" data-trill-dropdown>
+          <button type="button" data-trill-dropdown-btn class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611] flex items-center gap-1">More <span class="text-[10px]">▼</span></button>
+          <div data-trill-dropdown-menu class="hidden absolute right-0 top-full mt-1 w-56 bg-[#f5efe7] border border-subtle rounded-lg shadow-lg z-20 py-1">
+            <a href="guide-best-calls-euro.html" class="block px-4 py-2 text-sm text-[#1a1611] hover:bg-[#ebe3d4]">Sports Trill Guide</a>
+            <a href="player-messi.html" class="block px-4 py-2 text-sm text-[#1a1611] hover:bg-[#ebe3d4]">Players & Teams</a>
+            <div class="border-t border-subtle my-1"></div>
+            <a href="methodology.html" class="block px-4 py-2 text-sm text-[#1a1611] hover:bg-[#ebe3d4]">Methodology</a>
+            <a href="about.html" class="block px-4 py-2 text-sm text-[#1a1611] hover:bg-[#ebe3d4]">About Sports Trill</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>(function(){var w=document.currentScript.parentElement.querySelector('[data-trill-dropdown]');if(!w)return;var b=w.querySelector('[data-trill-dropdown-btn]'),m=w.querySelector('[data-trill-dropdown-menu]');b.addEventListener('click',function(e){e.stopPropagation();m.classList.toggle('hidden')});document.addEventListener('click',function(e){if(!w.contains(e.target))m.classList.add('hidden')});})();</script>
+  </nav>
+
+  <header class="bg-[#1a1611] text-[#f5efe7]">
+    <div class="max-w-6xl mx-auto px-8 py-16 grid grid-cols-2 gap-12 items-center">
+      <div>
+        <p class="text-[10px] uppercase tracking-widest text-[#d6cfc4] mb-4">The Michelin Guide for Sports Voices</p>
+        <h1 class="font-serif text-5xl tracking-tight mb-4 leading-tight">Discover the most credible voices in sports, curated by Sentinels.</h1>
+        <p class="font-serif italic text-lg text-[#d6cfc4] mb-8">Sports analysts, tipsters, tactical breakdowns — independently evaluated, periodically re-rated. Same Trill framework, different vertical.</p>
+        <div class="relative bg-[#f5efe7] rounded-lg px-5 py-3 flex items-center gap-3 shadow-lg">
+          <svg class="w-5 h-5 text-[#6b5e52]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input type="text" placeholder="Search for a voice, sport, or competition..." class="flex-1 bg-transparent text-[#1a1611] focus:outline-none text-sm placeholder-[#6b5e52]">
+          <button class="px-4 py-1.5 bg-[#9c2516] text-[#f5efe7] text-xs font-semibold rounded">Search</button>
+        </div>
+        <p class="text-[11px] text-[#d6cfc4] mt-3 italic">e.g., <a href="voice-xg-oracle.html" class="underline">@xg_oracle</a> · <a href="world-cup-2026.html" class="underline">World Cup 2026</a> · <a href="dimensions.html" class="underline">Accuracy Discipline</a></p>
+      </div>
+      <div class="flex items-center justify-center">
+        <div class="relative w-72 h-72 flex items-center justify-center">
+          <div class="absolute inset-0 rounded-full border-2 border-[#9c2516]/30"></div>
+          <div class="absolute inset-4 rounded-full border border-[#9c2516]/20"></div>
+          <div class="text-center">
+            <div class="font-mono text-[#9c2516] text-7xl tracking-tight">★★★</div>
+            <p class="font-serif italic text-sm text-[#d6cfc4] mt-3">Three-Star Sports Voices</p>
+            <p class="font-mono text-2xl text-[#f5efe7] mt-1">28</p>
+            <p class="text-[10px] uppercase tracking-widest text-[#d6cfc4]">of 842 evaluated</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-8 py-16">
+
+    <!-- Anonymous welcome -->
+    <section data-max-tier="anonymous" class="mb-10 bg-[#ebe3d4] border-l-4 border-[#6b5e52] rounded-r-lg px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl">👋</span>
+        <div>
+          <p class="text-sm"><strong>New to Sports Trill?</strong> Browse 842 evaluated sports voices for free. Sign up to track tipsters, set alerts on prediction outcomes, and run a Sports Feed Audit.</p>
+          <p class="text-[11px] text-[#6b5e52] mt-0.5">Free account · no credit card · 30 seconds</p>
+        </div>
+      </div>
+      <a href="#" class="px-4 py-2 bg-[#1a1611] text-[#f5efe7] text-xs font-semibold rounded whitespace-nowrap">Create free account →</a>
+    </section>
+
+    <!-- Registered welcome -->
+    <section data-only-tier="registered,connected" class="mb-10 bg-[#fef4e8] border-l-4 border-[#9c2516] rounded-r-lg px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl">👋</span>
+        <div>
+          <p class="text-sm"><strong>Welcome back, Vincent.</strong> @xg_oracle posted 3 new World Cup predictions · 2 of your watched voices resolved their Euro 2024 receipts.</p>
+          <p class="text-[11px] text-[#6b5e52] mt-0.5">Free tier · upgrade to Pro Lite for multi-voice real-time predictions and full receipt history.</p>
+        </div>
+      </div>
+      <a href="#" class="px-4 py-2 bg-[#9c2516] text-[#f5efe7] text-xs font-semibold rounded whitespace-nowrap">Open my Account →</a>
+    </section>
+
+    <!-- Pro Lite / Pro welcome -->
+    <section data-min-tier="pro-lite" class="mb-10 bg-[#1a1611] text-[#f5efe7] rounded-lg p-6">
+      <div class="flex items-start gap-4">
+        <span class="text-3xl">⭐</span>
+        <div class="flex-1">
+          <p class="text-sm mb-2"><strong>Welcome back, Vincent.</strong> <span class="text-[#d6cfc4]">Your World Cup Pro Lite digest is ready.</span></p>
+          <div class="grid grid-cols-3 gap-4 mt-3">
+            <div class="border-l-2 border-[#9c2516] pl-3">
+              <p class="text-[10px] uppercase tracking-widest text-[#9c2516] font-semibold mb-1">Live prediction</p>
+              <p class="text-xs">@xg_oracle just published Group A prediction · <a href="voice-xg-oracle.html" class="underline">view</a></p>
+            </div>
+            <div class="border-l-2 border-[#9c2516] pl-3">
+              <p class="text-[10px] uppercase tracking-widest text-[#9c2516] font-semibold mb-1">Receipt resolved</p>
+              <p class="text-xs">3 of your watched voices' Euro 2024 calls now graded · <a href="guide-best-calls-euro.html" class="underline">see best calls</a></p>
+            </div>
+            <div class="border-l-2 border-[#9c2516] pl-3">
+              <p class="text-[10px] uppercase tracking-widest text-[#9c2516] font-semibold mb-1">Trend shift</p>
+              <p class="text-xs">Tactical Depth trending up on @tactical_jonathan (+0.07) · <a href="voice-tactical-jonathan.html" class="underline">see profile</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audit CTA — Anonymous/Registered -->
+    <section data-max-tier="registered" class="mb-16">
+      <div class="bg-[#1a1611] text-[#f5efe7] rounded-lg p-10 grid grid-cols-2 gap-10 items-center">
+        <div>
+          <p class="text-[10px] uppercase tracking-widest text-[#d6cfc4] mb-3">Personalised audit</p>
+          <h2 class="font-serif text-3xl tracking-tight mb-4 leading-snug">Connect your X account. We'll tell you who you should be following.</h2>
+          <p class="text-sm text-[#d6cfc4] mb-6 leading-relaxed">Sports Trill scans the sports voices you follow on X, surfaces where your follow graph stacks up against the Guide, and recommends specific voices to add — or drop — based on the sports and prediction styles you care about.</p>
+          <a href="feed-audit.html" class="inline-block px-6 py-3 bg-[#9c2516] text-[#f5efe7] text-sm font-semibold rounded">Run my Sports Feed Audit →</a>
+          <p class="text-[11px] text-[#d6cfc4] italic mt-3">Read-only · we don't post on your behalf · takes 30 seconds</p>
+        </div>
+        <div class="text-center">
+          <div class="font-serif text-6xl mb-3">"</div>
+          <p class="font-serif italic text-xl text-[#f5efe7] leading-snug max-w-xs mx-auto">8 of your 19 sports follows are in the Guide.<br>Here are 4 more worth following before kick-off.</p>
+          <p class="text-[10px] uppercase tracking-widest text-[#d6cfc4] mt-4">sample audit result</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audit CTA — Connected -->
+    <section data-min-tier="connected" class="mb-16">
+      <div class="bg-[#1a1611] text-[#f5efe7] rounded-lg p-10 grid grid-cols-2 gap-10 items-center">
+        <div>
+          <p class="text-[10px] uppercase tracking-widest text-[#9c2516] mb-3 font-semibold">Your latest sports audit · 3 days ago</p>
+          <h2 class="font-serif text-3xl tracking-tight mb-4 leading-snug">8 of your 19 sports follows are in the Guide. 4 more worth adding.</h2>
+          <div class="grid grid-cols-3 gap-3 mb-5">
+            <div class="bg-[#3a1f1a] rounded p-3"><p class="text-[10px] text-[#d6cfc4]">Coverage</p><p class="font-serif text-2xl">42%</p></div>
+            <div class="bg-[#3a1f1a] rounded p-3"><p class="text-[10px] text-[#d6cfc4]">Avg Star</p><p class="font-serif text-2xl">★★</p></div>
+            <div class="bg-[#3a1f1a] rounded p-3"><p class="text-[10px] text-[#d6cfc4]">To add</p><p class="font-serif text-2xl text-[#9c2516]">4</p></div>
+          </div>
+          <a href="feed-audit.html" class="inline-block px-6 py-3 bg-[#9c2516] text-[#f5efe7] text-sm font-semibold rounded">Open my audit →</a>
+        </div>
+        <div class="space-y-2">
+          <p class="text-[10px] uppercase tracking-widest text-[#9c2516] mb-2 font-semibold">4 recommended for your Football + Betting interests</p>
+          <div class="bg-[#3a1f1a] rounded p-3 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-[#9c2516] flex items-center justify-center text-xs font-serif font-bold">X</div>
+            <div class="flex-1"><p class="text-xs">@xg_oracle · ★★★ · Quant football betting</p></div>
+          </div>
+          <div class="bg-[#3a1f1a] rounded p-3 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-[#9c2516] flex items-center justify-center text-xs font-serif font-bold">J</div>
+            <div class="flex-1"><p class="text-xs">@tactical_jonathan · ★★★ · Tactical analyst</p></div>
+          </div>
+          <div class="bg-[#3a1f1a] rounded p-3 opacity-60 text-xs text-[#d6cfc4]">+ 2 more</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- New Three-Star Sports Voices -->
+    <section class="mb-16">
+      <div class="flex items-baseline justify-between mb-6 pb-3 border-b border-subtle">
+        <h2 class="font-serif text-3xl tracking-tight">New Three-Star Sports Voices</h2>
+        <a href="stars.html" class="text-xs text-[#9c2516] hover:underline">See all 28 Three-Star voices →</a>
+      </div>
+      <div class="grid grid-cols-3 gap-6">
+        <a href="voice-xg-oracle.html" class="card block border border-subtle bg-[#ebe3d4] rounded-lg p-6">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-16 h-16 rounded-full bg-[#9c2516] flex items-center justify-center text-2xl font-serif font-bold text-[#f5efe7]">X</div>
+            <span class="text-[10px] uppercase tracking-widest text-[#9c2516] font-semibold">New · Q2 2026</span>
+          </div>
+          <div class="font-mono text-[#9c2516] mb-2">★★★</div>
+          <h3 class="font-serif text-2xl tracking-tight mb-1">@xg_oracle</h3>
+          <p class="text-xs text-[#6b5e52] mb-3">Football · Quant betting · ROI +14% over 4 seasons</p>
+          <p class="font-serif italic text-sm text-[#1a1611] leading-snug">"Reads football the way a hedge fund reads markets — and tells you when his own model is wrong."</p>
+        </a>
+        <a href="voice-tactical-jonathan.html" class="card block border border-subtle bg-[#ebe3d4] rounded-lg p-6">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-16 h-16 rounded-full bg-[#9c2516] flex items-center justify-center text-2xl font-serif font-bold text-[#f5efe7]">J</div>
+            <span class="text-[10px] uppercase tracking-widest text-[#9c2516] font-semibold">New · Q2 2026</span>
+          </div>
+          <div class="font-mono text-[#9c2516] mb-2">★★★</div>
+          <h3 class="font-serif text-2xl tracking-tight mb-1">@tactical_jonathan</h3>
+          <p class="text-xs text-[#6b5e52] mb-3">Football · Tactical analyst · Ex-coach</p>
+          <p class="font-serif italic text-sm text-[#1a1611] leading-snug">"The pressing-trap primer 4 Premier League coaches reportedly use in pre-match prep."</p>
+        </a>
+        <a href="stars.html" class="card block border border-subtle bg-[#ebe3d4] rounded-lg p-6">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-16 h-16 rounded-full bg-[#9c2516] flex items-center justify-center text-2xl font-serif font-bold text-[#f5efe7]">A</div>
+            <span class="text-[10px] uppercase tracking-widest text-[#9c2516] font-semibold">Upgraded · Q2 2026</span>
+          </div>
+          <div class="font-mono text-[#9c2516] mb-2">★★★</div>
+          <h3 class="font-serif text-2xl tracking-tight mb-1">@anya_xg</h3>
+          <p class="text-xs text-[#6b5e52] mb-3">Football · Women's football · Stats-driven</p>
+          <p class="font-serif italic text-sm text-[#1a1611] leading-snug">"Built the goalkeeper-form model that called the Spain WNT keeper change 4 months early."</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- World Cup 2026 Spotlight -->
+    <section class="mb-16">
+      <div class="flex items-baseline justify-between mb-6 pb-3 border-b border-subtle">
+        <div>
+          <p class="text-[10px] uppercase tracking-widest text-[#2d5b3e] font-semibold">🏆 The Anchor Event</p>
+          <h2 class="font-serif text-3xl tracking-tight">World Cup 2026 · The Guide</h2>
+        </div>
+        <a href="world-cup-2026.html" class="text-xs text-[#9c2516] hover:underline">Open the World Cup hub →</a>
+      </div>
+      <p class="text-sm text-[#6b5e52] italic mb-6">Every credible voice has a World Cup take. We index who's on record, what they predicted, and how it's resolving — match by match.</p>
+
+      <div class="grid grid-cols-3 gap-6">
+        <a href="world-cup-2026.html" class="card block bg-pitch text-[#f5efe7] rounded-lg p-6 h-56 flex flex-col justify-between">
+          <span class="inline-block self-start text-[10px] uppercase tracking-widest bg-[#9c2516] text-[#f5efe7] px-2 py-1 rounded">Tracker · Group stage</span>
+          <div>
+            <h3 class="font-serif text-2xl tracking-tight mb-2 leading-snug">The Group Stage prediction tracker</h3>
+            <p class="text-xs text-[#d6cfc4]">8 three-star voices · 48 matches · resolving live</p>
+          </div>
+        </a>
+        <a href="guide-best-calls-euro.html" class="card block bg-[#1a1611] text-[#f5efe7] rounded-lg p-6 h-56 flex flex-col justify-between">
+          <span class="inline-block self-start text-[10px] uppercase tracking-widest bg-[#9c2516] text-[#f5efe7] px-2 py-1 rounded">Insight · Editorial</span>
+          <div>
+            <h3 class="font-serif text-2xl tracking-tight mb-2 leading-snug">Best Calls of Euro 2024 — Receipted, Ranked, Resolved</h3>
+            <p class="text-xs text-[#d6cfc4]">By Sports Trill Editorial · 9 min read · published yesterday</p>
+          </div>
+        </a>
+        <a href="player-messi.html" class="card block bg-[#6b5e52] text-[#f5efe7] rounded-lg p-6 h-56 flex flex-col justify-between">
+          <span class="inline-block self-start text-[10px] uppercase tracking-widest bg-[#9c2516] text-[#f5efe7] px-2 py-1 rounded">Subject · Player page</span>
+          <div>
+            <h3 class="font-serif text-2xl tracking-tight mb-2 leading-snug">Who's calling Messi's final World Cup right?</h3>
+            <p class="text-xs text-[#d6cfc4]">4 Three-Star voices currently covering Argentina</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Top by Dimension -->
+    <section class="mb-16">
+      <div class="flex items-baseline justify-between mb-6 pb-3 border-b border-subtle">
+        <h2 class="font-serif text-3xl tracking-tight">Top Sports Voices by Dimension</h2>
+        <a href="dimensions.html" class="text-xs text-[#9c2516] hover:underline">Explore all 6 dimensions →</a>
+      </div>
+      <p class="text-sm text-[#6b5e52] italic mb-6">Every voice is evaluated across six dimensions. Find the one that matches what you actually need — predictions, tactics, education, or honest commentary.</p>
+
+      <div class="grid grid-cols-3 gap-5">
+        <a href="dimension-accuracy-discipline.html" class="card block border border-subtle rounded-lg p-5 bg-[#fef4e8]">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-2xl">📊</span>
+            <span class="text-[10px] uppercase tracking-widest text-[#9c2516] font-semibold">15 distinguished</span>
+          </div>
+          <h3 class="font-serif text-xl tracking-tight mb-1">Accuracy Discipline</h3>
+          <p class="text-xs text-[#6b5e52] mb-2">Prediction record · ROI to flat stake · cross-season consistency</p>
+          <p class="text-[11px] text-[#1a1611]"><strong>Top:</strong> @xg_oracle · +14% ROI</p>
+        </a>
+        <a href="dimensions.html" class="card block border border-subtle rounded-lg p-5 bg-[#fef4e8]">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-2xl">🎯</span>
+            <span class="text-[10px] uppercase tracking-widest text-[#9c2516] font-semibold">12 distinguished</span>
+          </div>
+          <h3 class="font-serif text-xl tracking-tight mb-1">Analytical Depth</h3>
+          <p class="text-xs text-[#6b5e52] mb-2">Tactical analysis · xG / pressing / formation work</p>
+          <p class="text-[11px] text-[#1a1611]"><strong>Top:</strong> @tactical_jonathan · 47-page primer</p>
+        </a>
+        <a href="dimensions.html" class="card block border border-subtle rounded-lg p-5 bg-[#fef4e8]">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-2xl">🪞</span>
+            <span class="text-[10px] uppercase tracking-widest text-[#9c2516] font-semibold">8 distinguished</span>
+          </div>
+          <h3 class="font-serif text-xl tracking-tight mb-1">Intellectual Honesty</h3>
+          <p class="text-xs text-[#6b5e52] mb-2">Owns wrong predictions · no post-edit after kickoff</p>
+          <p class="text-[11px] text-[#1a1611]"><strong>Top:</strong> @old_no9 · public retractions</p>
+        </a>
+        <a href="dimensions.html" class="card block border border-subtle rounded-lg p-5 bg-[#fef4e8]">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-2xl">📚</span>
+            <span class="text-[10px] uppercase tracking-widest text-[#9c2516] font-semibold">11 distinguished</span>
+          </div>
+          <h3 class="font-serif text-xl tracking-tight mb-1">Educational Value</h3>
+          <p class="text-xs text-[#6b5e52] mb-2">Tactical primers · stats education that doesn't just name a system</p>
+        </a>
+        <a href="dimensions.html" class="card block border border-subtle rounded-lg p-5 bg-[#fef4e8]">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-2xl">🛡</span>
+            <span class="text-[10px] uppercase tracking-widest text-[#9c2516] font-semibold">9 distinguished</span>
+          </div>
+          <h3 class="font-serif text-xl tracking-tight mb-1">Community Care</h3>
+          <p class="text-xs text-[#6b5e52] mb-2">No undisclosed affiliate links · doesn't push degen plays for engagement</p>
+        </a>
+        <a href="dimensions.html" class="card block border border-subtle rounded-lg p-5 bg-[#fef4e8]">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-2xl">🎭</span>
+            <span class="text-[10px] uppercase tracking-widest text-[#9c2516] font-semibold">14 distinguished</span>
+          </div>
+          <h3 class="font-serif text-xl tracking-tight mb-1">Entertainment & Engagement</h3>
+          <p class="text-xs text-[#6b5e52] mb-2">Holds attention without tribalism or fake outrage</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- About the Sports Trill Guide -->
+    <section class="mb-16">
+      <div class="flex items-baseline justify-between mb-6 pb-3 border-b border-subtle">
+        <h2 class="font-serif text-3xl tracking-tight">About the Sports Trill Guide</h2>
+      </div>
+      <div class="grid grid-cols-3 gap-6">
+        <div class="border border-subtle rounded-lg p-6 bg-[#f5efe7]">
+          <p class="text-[10px] uppercase tracking-widest text-[#9c2516] font-semibold mb-2">Same framework, new vertical</p>
+          <h3 class="font-serif text-xl tracking-tight mb-2">The Trill model, applied to sports</h3>
+          <p class="text-sm text-[#1a1611] leading-relaxed">Sports Trill is the second vertical of The Trill Guide, after Crypto. The 6 evaluation dimensions, Sentinel review process, and quarterly re-rating all carry over. What changes is what counts as a "call" — here, it's a public, dated prediction about a match, player, or competition.</p>
+        </div>
+        <div class="border border-subtle rounded-lg p-6 bg-[#f5efe7]">
+          <p class="text-[10px] uppercase tracking-widest text-[#9c2516] font-semibold mb-2">No leaderboard, no FIFA-style scoring</p>
+          <h3 class="font-serif text-xl tracking-tight mb-2">Designation, not ranking</h3>
+          <p class="text-sm text-[#1a1611] leading-relaxed">We don't compete with FIFA player ratings, ESPN power rankings, or tipster leaderboards. We evaluate the voice — the analyst, the tipster, the pundit — and award Stars only after Sentinel review. The underlying scores are never public.</p>
+        </div>
+        <div class="border border-subtle rounded-lg p-6 bg-[#f5efe7]">
+          <p class="text-[10px] uppercase tracking-widest text-[#9c2516] font-semibold mb-2">Evaluation separate from monetisation</p>
+          <h3 class="font-serif text-xl tracking-tight mb-2">The Moody's principle, in sports</h3>
+          <p class="text-sm text-[#1a1611] leading-relaxed">Voices don't pay to be evaluated. Sentinels can't trade or bet on the calls they review. The Guide makes money from the follower side (subscription, audit, premium tools), never from the evaluated voices. Same independence model as Crypto Trill.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-subtle py-10 mt-12 bg-[#1a1611] text-[#d6cfc4]">
+    <div class="max-w-6xl mx-auto px-8">
+      <div class="grid grid-cols-4 gap-8 mb-8">
+        <div>
+          <div class="flex items-baseline gap-2 mb-4">
+            <span class="font-serif text-2xl text-[#f5efe7] tracking-tight">Trill</span>
+            <span class="text-[10px] uppercase tracking-widest text-[#9c2516]">Sports</span>
+          </div>
+          <p class="text-xs leading-relaxed">The Michelin Guide for sports voices. Curated by Sentinels. Re-rated quarterly.</p>
+        </div>
+        <div>
+          <div class="text-[10px] uppercase tracking-widest text-[#9c2516] mb-3 font-semibold">The Guide</div>
+          <ul class="text-xs space-y-2">
+            <li><a href="stars.html" class="hover:text-[#f5efe7]">Sports Stars</a></li>
+            <li><a href="world-cup-2026.html" class="hover:text-[#f5efe7]">World Cup 2026</a></li>
+            <li><a href="dimensions.html" class="hover:text-[#f5efe7]">Dimensions</a></li>
+            <li><a href="feed-audit.html" class="hover:text-[#f5efe7]">Sports Feed Audit</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-[10px] uppercase tracking-widest text-[#9c2516] mb-3 font-semibold">Discover</div>
+          <ul class="text-xs space-y-2">
+            <li><a href="guide-best-calls-euro.html" class="hover:text-[#f5efe7]">Editorial guides</a></li>
+            <li><a href="player-messi.html" class="hover:text-[#f5efe7]">Players & teams</a></li>
+            <li><a href="voice-xg-oracle.html" class="hover:text-[#f5efe7]">Featured voice</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-[10px] uppercase tracking-widest text-[#9c2516] mb-3 font-semibold">About</div>
+          <ul class="text-xs space-y-2">
+            <li><a href="about.html" class="hover:text-[#f5efe7]">About Sports Trill</a></li>
+            <li><a href="methodology.html" class="hover:text-[#f5efe7]">Methodology</a></li>
+            <li><a href="#" class="hover:text-[#f5efe7]">Crypto Trill ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 border-t border-[#6b5e52]/30 text-[11px] italic">
+        © 2026 Sports Trill · The Michelin Guide for sports voices · An institution, not a leaderboard.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

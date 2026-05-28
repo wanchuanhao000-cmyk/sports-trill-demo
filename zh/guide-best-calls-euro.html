@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Best Calls of Euro 2024 · Sports Trill Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #f5efe7; color: #1a1611; }
+    .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-odds { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .border-subtle { border-color: #d6cfc4; }
+    .prose-trill p { margin-bottom: 1.2em; line-height: 1.75; color: #1a1611; font-size: 16px; }
+    .prose-trill h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.85rem; margin-top: 2.2em; margin-bottom: 0.7em; letter-spacing: -0.01em; }
+    .prose-trill blockquote { border-left: 3px solid #9c2516; padding-left: 1.2em; margin: 1.5em 0; font-style: italic; color: #6b5e52; font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; }
+    .pill { display: inline-block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; padding: 4px 10px; border-radius: 4px; font-weight: 600; }
+    .pitch-green { color: #2d5b3e; }
+  </style>
+</head>
+<body class="min-h-screen">
+
+<!-- TIER-SWITCHER — demo-mode tier switcher (inject right after <body>) -->
+<style>
+  #tier-demo-bar { font-family: 'Inter', system-ui, sans-serif; background:#1a1611; color:#f5efe7; padding:10px 16px; font-size:12px; display:flex; align-items:center; justify-content:space-between; gap:12px; position:relative; z-index:50; border-bottom:1px solid #6b5e52; }
+  #tier-demo-bar .tdb-left { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  #tier-demo-bar .tdb-tag { font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:#9c2516; font-weight:700; background:#3a1f1a; padding:3px 8px; border-radius:3px; }
+  #tier-demo-bar .tdb-label { color:#d6cfc4; }
+  #tier-demo-bar .tdb-btn { background:#9c2516; color:#f5efe7; padding:5px 12px; border-radius:4px; display:inline-flex; align-items:center; gap:6px; cursor:pointer; border:none; font-size:12px; font-weight:600; }
+  #tier-demo-bar .tdb-btn:hover { background:#7a1d11; }
+  #tier-demo-bar .tdb-hint { font-size:10px; color:#d6cfc4; font-style:italic; }
+  #tier-demo-menu { position:absolute; left:0; top:100%; margin-top:1px; width:300px; background:#1a1611; border:1px solid #6b5e52; border-radius:4px; box-shadow:0 8px 24px rgba(0,0,0,0.4); padding:4px 0; z-index:100; }
+  #tier-demo-menu.hidden { display:none; }
+  #tier-demo-menu button { display:block; width:100%; text-align:left; padding:9px 14px; background:transparent; border:0; color:#f5efe7; cursor:pointer; }
+  #tier-demo-menu button:hover { background:#3a1f1a; }
+  #tier-demo-menu .tdm-title { font-size:12px; font-weight:600; }
+  #tier-demo-menu .tdm-desc { font-size:10px; color:#d6cfc4; margin-top:1px; }
+  #tier-demo-menu .tdm-active { background:#3a1f1a; }
+  #tier-demo-menu .tdm-active::after { content:"✓"; float:right; color:#9c2516; font-weight:700; }
+  /* Tier-locked content overlay */
+  .tier-locked-overlay { position:relative; }
+  .tier-locked-overlay::before { content:""; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(245,239,231,0) 0%, rgba(245,239,231,0.95) 70%, rgba(245,239,231,1) 100%); z-index:5; pointer-events:none; border-radius:inherit; }
+  .tier-locked-cta { position:absolute; bottom:18px; left:50%; transform:translateX(-50%); z-index:6; background:#1a1611; color:#f5efe7; padding:10px 18px; border-radius:6px; font-size:12px; font-weight:600; display:inline-flex; align-items:center; gap:8px; box-shadow:0 4px 14px rgba(0,0,0,0.15); }
+  .tier-locked-cta a { color:#f5efe7; text-decoration:underline; }
+  @media (max-width: 720px) {
+    #tier-demo-bar .tdb-hint { display:none; }
+    #tier-demo-menu { width:260px; }
+  }
+</style>
+
+<div id="tier-demo-bar">
+  <div class="tdb-left">
+    <span class="tdb-tag" data-i18n="demo">Demo</span>
+    <span class="tdb-label" data-i18n="viewing-as">Viewing as:</span>
+    <div style="position:relative;">
+      <button type="button" class="tdb-btn" id="tier-demo-btn">
+        <span id="tier-demo-current">👤 Anonymous</span>
+        <span style="font-size:9px;">▼</span>
+      </button>
+      <div id="tier-demo-menu" class="hidden">
+        <button data-set-tier="anonymous"><div class="tdm-title">👤 <span data-i18n="t-anon">Anonymous</span></div><div class="tdm-desc" data-i18n="t-anon-desc">Not signed in · browsing freely</div></button>
+        <button data-set-tier="registered"><div class="tdm-title">🔓 <span data-i18n="t-reg">Registered</span> · <span data-i18n="free">Free</span></div><div class="tdm-desc" data-i18n="t-reg-desc">Email account · watchlist + basic alerts</div></button>
+        <button data-set-tier="connected"><div class="tdm-title">🔗 <span data-i18n="t-conn">Connected</span> · <span data-i18n="free">Free</span></div><div class="tdm-desc" data-i18n="t-conn-desc">X + wallet linked · Feed Audit unlocked</div></button>
+        <button data-set-tier="pro-lite"><div class="tdm-title">⭐ <span data-i18n="t-prolite">Pro Lite</span> · $9/mo</div><div class="tdm-desc" data-i18n="t-prolite-desc">Full call history · multi-KOL alerts · trends</div></button>
+        <button data-set-tier="pro"><div class="tdm-title">💎 <span data-i18n="t-pro">Pro</span> · $25/mo</div><div class="tdm-desc" data-i18n="t-pro-desc">Trill Indices · DD reports · holdings overlap</div></button>
+      </div>
+    </div>
+  </div>
+  <div class="tdb-hint" data-i18n="hint">Same URL — content visibility changes by tier</div>
+</div>
+
+<script>
+(function(){
+  var TIERS = ['anonymous','registered','connected','pro-lite','pro'];
+  var LABELS = {
+    en: { anonymous:'👤 Anonymous', registered:'🔓 Registered', connected:'🔗 Connected', 'pro-lite':'⭐ Pro Lite', pro:'💎 Pro' },
+    zh: { anonymous:'👤 未登录', registered:'🔓 已注册', connected:'🔗 已连接', 'pro-lite':'⭐ Pro Lite', pro:'💎 Pro' }
+  };
+  var I18N = {
+    en: { 'demo':'Demo', 'viewing-as':'Viewing as:', 't-anon':'Anonymous', 't-reg':'Registered', 't-conn':'Connected', 't-prolite':'Pro Lite', 't-pro':'Pro', 'free':'Free', 't-anon-desc':'Not signed in · browsing freely', 't-reg-desc':'Email account · watchlist + basic alerts', 't-conn-desc':'X + wallet linked · Feed Audit unlocked', 't-prolite-desc':'Full call history · multi-KOL alerts · trends', 't-pro-desc':'Trill Indices · DD reports · holdings overlap', 'hint':'Same URL — content visibility changes by tier' },
+    zh: { 'demo':'演示模式', 'viewing-as':'当前视角:', 't-anon':'未登录', 't-reg':'已注册', 't-conn':'已连接', 't-prolite':'Pro Lite', 't-pro':'Pro', 'free':'免费', 't-anon-desc':'未登录 · 自由浏览', 't-reg-desc':'邮箱账号 · watchlist + 基础提醒', 't-conn-desc':'X + 钱包已连接 · Feed Audit 解锁', 't-prolite-desc':'完整 call 历史 · 多 KOL 提醒 · 趋势线', 't-pro-desc':'Trill Indices · DD 报告 · 持仓 overlap', 'hint':'同一 URL — 不同 tier 看到不同内容' }
+  };
+  var lang = (document.documentElement.lang || 'en').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+  var i18n = I18N[lang]; var labels = LABELS[lang];
+
+  // i18n labels
+  document.querySelectorAll('#tier-demo-bar [data-i18n], #tier-demo-menu [data-i18n]').forEach(function(el){
+    var k = el.getAttribute('data-i18n');
+    if (i18n[k] !== undefined) el.textContent = i18n[k];
+  });
+
+  function applyTier(tier) {
+    if (TIERS.indexOf(tier) < 0) tier = 'anonymous';
+    var cur = TIERS.indexOf(tier);
+    document.documentElement.setAttribute('data-tier', tier);
+    document.getElementById('tier-demo-current').textContent = labels[tier];
+    // min-tier
+    document.querySelectorAll('[data-min-tier]').forEach(function(el){
+      var v = el.getAttribute('data-min-tier');
+      var idx = TIERS.indexOf(v);
+      el.style.display = (cur >= idx) ? '' : 'none';
+    });
+    // max-tier
+    document.querySelectorAll('[data-max-tier]').forEach(function(el){
+      var v = el.getAttribute('data-max-tier');
+      var idx = TIERS.indexOf(v);
+      el.style.display = (cur <= idx) ? '' : 'none';
+    });
+    // only-tier (comma list)
+    document.querySelectorAll('[data-only-tier]').forEach(function(el){
+      var allowed = el.getAttribute('data-only-tier').split(',').map(function(s){return s.trim();});
+      el.style.display = (allowed.indexOf(tier) >= 0) ? '' : 'none';
+    });
+    // mark active
+    document.querySelectorAll('#tier-demo-menu button').forEach(function(b){
+      b.classList.toggle('tdm-active', b.getAttribute('data-set-tier') === tier);
+    });
+  }
+
+  var saved = (typeof localStorage !== 'undefined' && localStorage.getItem('trill-demo-tier')) || 'anonymous';
+  applyTier(saved);
+
+  var btn = document.getElementById('tier-demo-btn');
+  var menu = document.getElementById('tier-demo-menu');
+  btn.addEventListener('click', function(e){ e.stopPropagation(); menu.classList.toggle('hidden'); });
+  document.addEventListener('click', function(){ menu.classList.add('hidden'); });
+  menu.addEventListener('click', function(e){
+    var t = e.target.closest('[data-set-tier]');
+    if (!t) return;
+    var newTier = t.getAttribute('data-set-tier');
+    try { localStorage.setItem('trill-demo-tier', newTier); } catch(_) {}
+    applyTier(newTier);
+    menu.classList.add('hidden');
+  });
+})();
+</script>
+<!-- /TIER-SWITCHER -->
+
+
+  <nav class="border-b border-subtle bg-[#f5efe7]/95 backdrop-blur sticky top-0 z-10">
+    <div class="max-w-6xl mx-auto px-8 py-4 flex items-center justify-between">
+      <div class="flex items-baseline gap-2">
+        <a href="index.html" class="font-serif text-2xl text-[#9c2516] tracking-tight">Trill</a>
+        <span class="text-[10px] uppercase tracking-widest text-[#6b5e52]">体育</span>
+      </div>
+      <div class="flex items-center gap-1 text-sm">
+        <a href="index.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">首页</a>
+        <a href="stars.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">体育 Stars</a>
+        <a href="world-cup-2026.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">世界杯 2026</a>
+        <a href="dimensions.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">维度</a>
+        <a href="feed-audit.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">审计</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-3xl mx-auto px-8 py-12">
+
+    <div class="text-xs text-[#6b5e52] mb-6">
+      <a href="index.html" class="hover:text-[#9c2516]">首页</a>
+      <span class="mx-2">›</span>
+      <span>Best Calls · Euro 2024</span>
+    </div>
+
+    <article>
+
+      <header class="mb-10 pb-8 border-b border-subtle">
+        <span class="pill bg-[#9c2516] text-[#f5efe7] mb-4">编辑部 · 赛事回顾</span>
+        <h1 class="font-serif text-5xl tracking-tight leading-tight mb-4 mt-3">Euro 2024 最佳 Calls — 有 Receipt、有排名、已 Resolved</h1>
+        <p class="font-serif italic text-xl text-[#6b5e52] leading-snug mb-5">每个 call 都是公开记录、面对 counter-take、由赛事本身 resolved。今夏最 distinguished 的 5 个。</p>
+        <div class="flex items-center gap-4 text-xs text-[#6b5e52]">
+          <span>撰文 <strong class="text-[#1a1611]">Sports Trill 编辑部</strong></span>
+          <span>·</span>
+          <span>9 分钟阅读</span>
+          <span>·</span>
+          <span>Published May 26, 2026</span>
+        </div>
+      </header>
+
+      <section class="prose-trill">
+
+        <p class="text-lg leading-relaxed text-[#1a1611]"><strong>A "best call" on the Sports Trill Guide isn't a screenshot from the day before kick-off.</strong> It's a public, dated thesis posted before consensus formed, defended against a visible counter-take, and resolved by a real-world outcome the tournament itself rendered. Five such calls happened during Euro 2024. Here they are, in the order our Receipts ledger ranks them.</p>
+
+        <p>评估方法 refresher: every entry below cites the call timestamp, the counter-take it stood against, the resolution event, and the dimension it strengthened on the voice's record. Anything we can't verify, we don't publish.</p>
+
+        <h2>① @xg_oracle — Spain outright · 7 months early</h2>
+
+        <div class="not-prose border border-subtle rounded-lg p-5 mb-4 bg-[#ebe3d4]/50">
+          <div class="flex items-center gap-4 mb-3">
+            <div class="w-10 h-10 rounded-full bg-[#9c2516] flex items-center justify-center text-[#f5efe7] font-serif font-bold">X</div>
+            <div>
+              <p class="font-serif text-xl tracking-tight">@xg_oracle <span class="font-mono text-[#9c2516] text-base ml-2">★★★</span></p>
+              <p class="text-[11px] text-[#6b5e52]">Strengthened: Accuracy Discipline, Analytical Depth</p>
+            </div>
+          </div>
+          <p class="text-sm text-[#1a1611] leading-relaxed">
+            <strong class="text-[#9c2516]">Called:</strong> November 2023 — "Spain outright value at 9.5/1. Young-squad continuity model + Yamal compounded growth + Rodri-locked midfield argue for tournament edge."<br/>
+            <strong class="text-[#9c2516]">Counter-take:</strong> Consensus had France and England in front; Spain was 5th in implied probability across major books.<br/>
+            <strong class="text-[#9c2516]">Resolved:</strong> Spain won the tournament. Closing line: 6.0. Entry: 9.5. Pure value of <span class="font-odds pitch-green" style="color:#2d5b3e">+8.5 units</span> on stake.
+          </p>
+        </div>
+
+        <p>This wasn't a screenshot call. It was a 4,200-word public thesis with a model output table, a closing-line discussion, and an entry-window prediction. Spain reaching the final was likely; Spain winning at +9.5 was edge.</p>
+
+        <h2>② @tactical_jonathan — France's midblock thesis</h2>
+
+        <div class="not-prose border border-subtle rounded-lg p-5 mb-4 bg-[#ebe3d4]/50">
+          <div class="flex items-center gap-4 mb-3">
+            <div class="w-10 h-10 rounded-full bg-[#9c2516] flex items-center justify-center text-[#f5efe7] font-serif font-bold">J</div>
+            <div>
+              <p class="font-serif text-xl tracking-tight">@tactical_jonathan <span class="font-mono text-[#9c2516] text-base ml-2">★★★</span></p>
+              <p class="text-[11px] text-[#6b5e52]">Strengthened: Analytical Depth, Educational Value</p>
+            </div>
+          </div>
+          <p class="text-sm text-[#1a1611] leading-relaxed">
+            <strong class="text-[#9c2516]">Called:</strong> June 2024 (pre-tournament) — "France will sit in a mid-block, score 1 per game, and bore the tournament out. Deschamps' philosophy + injury profile points to defensive primacy. They go far but go quiet."<br/>
+            <strong class="text-[#9c2516]">Counter-take:</strong> Pundit consensus framed France as title favourites with attacking-fluidity narratives around Mbappé and Griezmann.<br/>
+            <strong class="text-[#9c2516]">Resolved:</strong> France scored 4 goals in 6 matches (one from open play), reached the SF, and produced one of the lowest-xG runs of any deep tournament finisher in recent history.
+          </p>
+        </div>
+
+        <blockquote>"The Guide weights 'called the texture of the run' the same way it weights 'called the winner.' Tactical foresight is foresight."</blockquote>
+
+        <h2>③ @anya_xg — England goalkeeper-error regression</h2>
+
+        <div class="not-prose border border-subtle rounded-lg p-5 mb-4 bg-[#ebe3d4]/50">
+          <div class="flex items-center gap-4 mb-3">
+            <div class="w-10 h-10 rounded-full bg-[#9c2516] flex items-center justify-center text-[#f5efe7] font-serif font-bold">A</div>
+            <div>
+              <p class="font-serif text-xl tracking-tight">@anya_xg <span class="font-mono text-[#9c2516] text-base ml-2">★★★</span></p>
+              <p class="text-[11px] text-[#6b5e52]">Strengthened: Accuracy Discipline, Educational Value</p>
+            </div>
+          </div>
+          <p class="text-sm text-[#1a1611] leading-relaxed">
+            <strong class="text-[#9c2516]">Called:</strong> April 2024 — "Pickford's PSxG is regressing to the mean. Expect at least one game-deciding error in a knockout match. Model output: 38% probability across the tournament."<br/>
+            <strong class="text-[#9c2516]">Counter-take:</strong> English pundit consensus had Pickford as a tournament asset, leaning on shootout history.<br/>
+            <strong class="text-[#9c2516]">Resolved:</strong> Pickford error in SF · Holland's first goal · England eliminated.
+          </p>
+        </div>
+
+        <h2>④ @derby_kasun — Spain's full-back inversion call</h2>
+
+        <div class="not-prose border border-subtle rounded-lg p-5 mb-4 bg-[#ebe3d4]/50">
+          <div class="flex items-center gap-4 mb-3">
+            <div class="w-10 h-10 rounded-full bg-[#9c2516] flex items-center justify-center text-[#f5efe7] font-serif font-bold">D</div>
+            <div>
+              <p class="font-serif text-xl tracking-tight">@derby_kasun <span class="font-mono text-[#9c2516] text-base ml-2">★★★</span></p>
+              <p class="text-[11px] text-[#6b5e52]">Strengthened: Analytical Depth, Track Record</p>
+            </div>
+          </div>
+          <p class="text-sm text-[#1a1611] leading-relaxed">
+            <strong class="text-[#9c2516]">Called:</strong> May 2024 — "Watch Spain's right-back. De la Fuente will use Carvajal as inverted in possession to free Yamal — exactly the pattern Pep has used for two years. Expect 65%+ touches in central channels."<br/>
+            <strong class="text-[#9c2516]">Counter-take:</strong> Mainstream coverage framed Spain as orthodox 4-3-3 with traditional full-backs.<br/>
+            <strong class="text-[#9c2516]">Resolved:</strong> Carvajal's positional heatmap from the tournament shows 67% central touches in possession. Direct vindication.
+          </p>
+        </div>
+
+        <h2>⑤ A ★ tipster making a ★★★ call</h2>
+
+        <div class="not-prose border border-subtle rounded-lg p-5 mb-4 bg-[#ebe3d4]/50">
+          <div class="flex items-center gap-4 mb-3">
+            <div class="w-10 h-10 rounded-full bg-[#6b5e52] flex items-center justify-center text-[#f5efe7] font-serif font-bold">?</div>
+            <div>
+              <p class="font-serif text-xl tracking-tight">@open_play_mo <span class="font-mono text-[#9c2516] text-base ml-2">★</span></p>
+              <p class="text-[11px] text-[#6b5e52]">New to the Guide · Currently being re-evaluated</p>
+            </div>
+          </div>
+          <p class="text-sm text-[#1a1611] leading-relaxed">
+            <strong class="text-[#9c2516]">Called:</strong> June 23, 2024 — a tactical Twitter thread on Turkey's vulnerability to overlapping fullbacks · 2 days before they conceded twice to Austria in exactly the pattern described.<br/>
+            <strong class="text-[#9c2516]">Counter-take:</strong> Largely overlooked by mainstream coverage.<br/>
+            <strong class="text-[#9c2516]">Resolved:</strong> Pattern confirmed within 48h. One call doesn't earn a star upgrade — but it earns a re-evaluation queue spot, now in progress.
+          </p>
+        </div>
+
+        <blockquote>"One distinguished call doesn't make a star. Twenty distinguished calls, defended against counter-takes, resolved by the tournament itself — that does."</blockquote>
+
+        <h2>没上榜的</h2>
+
+        <p>A reminder of what the Sports Trill Guide does not count as a "best call":</p>
+
+        <p>① <strong>Anything posted after the fact.</strong> If the result is in and the post is fresh, it's not a call.<br/>
+        ② <strong>Predictions without a counter-take.</strong> "Spain might win" is not a thesis if everyone agrees.<br/>
+        ③ <strong>Anything we cannot resolve.</strong> 开仓中 stay in Receipts but don't enter Best Calls until rendered.<br/>
+        ④ <strong>Calls boosted by paid distribution.</strong> Distribution doesn't strengthen a record. The call has to stand on its own.</p>
+
+        <h2>在原始语境里读这些</h2>
+
+        <p>Each call above is on its voice's profile under the <strong>Receipts</strong> tab — with the original timestamp, the counter-takes, the resolution event, and the dimension impact. Open any voice card to see the full record. The Best Calls list is editorial curation; the Receipts ledger is the source.</p>
+
+      </section>
+
+      <section class="mt-14 pt-8 border-t border-subtle">
+        <h2 class="font-serif text-2xl tracking-tight mb-4">覆盖率 continues</h2>
+        <div class="grid grid-cols-2 gap-5">
+          <a href="world-cup-2026.html" class="block border border-subtle rounded-lg p-5 bg-[#ebe3d4] hover:bg-[#fef4e8]">
+            <p class="text-[10px] uppercase tracking-widest text-[#9c2516] font-semibold mb-1">World Cup 2026 hub</p>
+            <h3 class="font-serif text-lg tracking-tight mb-2">Who's already on record for World Cup 2026</h3>
+            <p class="text-sm text-[#6b5e52] leading-snug">28 Three-Star voices · 147 timestamped predictions · group-by-group consensus map.</p>
+          </a>
+          <a href="voice-xg-oracle.html" class="block border border-subtle rounded-lg p-5 bg-[#ebe3d4] hover:bg-[#fef4e8]">
+            <p class="text-[10px] uppercase tracking-widest text-[#9c2516] font-semibold mb-1">Profile · Featured voice</p>
+            <h3 class="font-serif text-lg tracking-tight mb-2">@xg_oracle · the quant who called Euro 2024</h3>
+            <p class="text-sm text-[#6b5e52] leading-snug">Full profile with all 347 resolved predictions and 4-season ROI breakdown.</p>
+          </a>
+        </div>
+      </section>
+
+    </article>
+
+  </main>
+
+  <footer class="border-t border-subtle mt-16">
+    <div class="max-w-6xl mx-auto px-8 py-10 text-xs text-[#6b5e52]">
+      <p class="italic">Sports Trill 编辑部是对已评估声音的报道。本站内容不构成博彩建议。理性博彩。</p>
+    </div>
+  </footer>
+
+</body>
+</html>
