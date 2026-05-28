@@ -58,9 +58,9 @@
       <div id="tier-demo-menu" class="hidden">
         <button data-set-tier="anonymous"><div class="tdm-title">👤 <span data-i18n="t-anon">Anonymous</span></div><div class="tdm-desc" data-i18n="t-anon-desc">Not signed in · browsing freely</div></button>
         <button data-set-tier="registered"><div class="tdm-title">🔓 <span data-i18n="t-reg">Registered</span> · <span data-i18n="free">Free</span></div><div class="tdm-desc" data-i18n="t-reg-desc">Email account · watchlist + basic alerts</div></button>
-        <button data-set-tier="connected"><div class="tdm-title">🔗 <span data-i18n="t-conn">Connected</span> · <span data-i18n="free">Free</span></div><div class="tdm-desc" data-i18n="t-conn-desc">X + wallet linked · Feed Audit unlocked</div></button>
-        <button data-set-tier="pro-lite"><div class="tdm-title">⭐ <span data-i18n="t-prolite">Pro Lite</span> · $9/mo</div><div class="tdm-desc" data-i18n="t-prolite-desc">Full call history · multi-KOL alerts · trends</div></button>
-        <button data-set-tier="pro"><div class="tdm-title">💎 <span data-i18n="t-pro">Pro</span> · $25/mo</div><div class="tdm-desc" data-i18n="t-pro-desc">Trill Indices · DD reports · holdings overlap</div></button>
+        <button data-set-tier="connected"><div class="tdm-title">🔗 <span data-i18n="t-conn">Connected</span> · <span data-i18n="free">Free</span></div><div class="tdm-desc" data-i18n="t-conn-desc">X linked · Sports Feed Audit unlocked</div></button>
+        <button data-set-tier="pro-lite"><div class="tdm-title">⭐ <span data-i18n="t-prolite">Pro Lite</span> · $9/mo</div><div class="tdm-desc" data-i18n="t-prolite-desc">Full prediction history · multi-voice alerts · ROI trends</div></button>
+        <button data-set-tier="pro"><div class="tdm-title">💎 <span data-i18n="t-pro">Pro</span> · $25/mo</div><div class="tdm-desc" data-i18n="t-pro-desc">Trill Indices · DD reports · live in-play feed</div></button>
       </div>
     </div>
   </div>
@@ -75,8 +75,8 @@
     zh: { anonymous:'👤 未登录', registered:'🔓 已注册', connected:'🔗 已连接', 'pro-lite':'⭐ Pro Lite', pro:'💎 Pro' }
   };
   var I18N = {
-    en: { 'demo':'Demo', 'viewing-as':'Viewing as:', 't-anon':'Anonymous', 't-reg':'Registered', 't-conn':'Connected', 't-prolite':'Pro Lite', 't-pro':'Pro', 'free':'Free', 't-anon-desc':'Not signed in · browsing freely', 't-reg-desc':'Email account · watchlist + basic alerts', 't-conn-desc':'X + wallet linked · Feed Audit unlocked', 't-prolite-desc':'Full call history · multi-KOL alerts · trends', 't-pro-desc':'Trill Indices · DD reports · holdings overlap', 'hint':'Same URL — content visibility changes by tier' },
-    zh: { 'demo':'演示模式', 'viewing-as':'当前视角:', 't-anon':'未登录', 't-reg':'已注册', 't-conn':'已连接', 't-prolite':'Pro Lite', 't-pro':'Pro', 'free':'免费', 't-anon-desc':'未登录 · 自由浏览', 't-reg-desc':'邮箱账号 · watchlist + 基础提醒', 't-conn-desc':'X + 钱包已连接 · Feed Audit 解锁', 't-prolite-desc':'完整 call 历史 · 多 KOL 提醒 · 趋势线', 't-pro-desc':'Trill Indices · DD 报告 · 持仓 overlap', 'hint':'同一 URL — 不同 tier 看到不同内容' }
+    en: { 'demo':'Demo', 'viewing-as':'Viewing as:', 't-anon':'Anonymous', 't-reg':'Registered', 't-conn':'Connected', 't-prolite':'Pro Lite', 't-pro':'Pro', 'free':'Free', 't-anon-desc':'Not signed in · browsing freely', 't-reg-desc':'Email account · watchlist + basic alerts', 't-conn-desc':'X linked · Sports Feed Audit unlocked', 't-prolite-desc':'Full prediction history · multi-voice alerts · ROI trends', 't-pro-desc':'Trill Indices · DD reports · live in-play feed', 'hint':'Same URL — content visibility changes by tier' },
+    zh: { 'demo':'演示模式', 'viewing-as':'当前视角:', 't-anon':'未登录', 't-reg':'已注册', 't-conn':'已连接', 't-prolite':'Pro Lite', 't-pro':'Pro', 'free':'免费', 't-anon-desc':'未登录 · 自由浏览', 't-reg-desc':'邮箱账号 · watchlist + 基础提醒', 't-conn-desc':'X 已连接 · Sports Feed 审计已解锁', 't-prolite-desc':'完整预测历史 · 多声音提醒 · ROI 趋势', 't-pro-desc':'Trill Indices · DD 报告 · 实时 in-play feed', 'hint':'同一 URL — 不同 tier 看到不同内容' }
   };
   var lang = (document.documentElement.lang || 'en').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
   var i18n = I18N[lang]; var labels = LABELS[lang];
@@ -133,9 +133,7 @@
 })();
 </script>
 <!-- /TIER-SWITCHER -->
-
-
-  <nav class="border-b border-subtle bg-[#f5efe7]/95 backdrop-blur sticky top-0 z-10">
+<nav class="border-b border-subtle bg-[#f5efe7]/95 backdrop-blur sticky top-0 z-10">
     <div class="max-w-6xl mx-auto px-8 py-4 flex items-center justify-between">
       <div class="flex items-baseline gap-2">
         <a href="index.html" class="font-serif text-2xl text-[#9c2516] tracking-tight">Trill</a>
@@ -143,12 +141,23 @@
       </div>
       <div class="flex items-center gap-1 text-sm">
         <a href="index.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">首页</a>
-        <a href="stars.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">体育 Stars</a>
+        <a href="stars.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">Trill Stars</a>
         <a href="world-cup-2026.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">世界杯 2026</a>
         <a href="dimensions.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">维度</a>
         <a href="feed-audit.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">审计</a>
+        <div class="relative" data-trill-dropdown>
+          <button type="button" data-trill-dropdown-btn class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611] flex items-center gap-1">更多 <span class="text-[10px]">▼</span></button>
+          <div data-trill-dropdown-menu class="hidden absolute right-0 top-full mt-1 w-56 bg-[#f5efe7] border border-subtle rounded-lg shadow-lg z-20 py-1">
+            <a href="guide-best-calls-euro.html" class="block px-4 py-2 text-sm text-[#1a1611] hover:bg-[#ebe3d4]">体育 Trill 指南</a>
+            <a href="player-messi.html" class="block px-4 py-2 text-sm text-[#1a1611] hover:bg-[#ebe3d4]">球员与球队</a>
+            <div class="border-t border-subtle my-1"></div>
+            <a href="methodology.html" class="block px-4 py-2 text-sm text-[#1a1611] hover:bg-[#ebe3d4]">评估方法</a>
+            <a href="about.html" class="block px-4 py-2 text-sm text-[#1a1611] hover:bg-[#ebe3d4]">关于 Sports Trill</a>
+          </div>
+        </div>
       </div>
     </div>
+    <script>(function(){var w=document.currentScript.parentElement.querySelector('[data-trill-dropdown]');if(!w)return;var b=w.querySelector('[data-trill-dropdown-btn]'),m=w.querySelector('[data-trill-dropdown-menu]');b.addEventListener('click',function(e){e.stopPropagation();m.classList.toggle('hidden')});document.addEventListener('click',function(e){if(!w.contains(e.target))m.classList.add('hidden')});})();</script>
   </nav>
 
   <main class="max-w-3xl mx-auto px-8 py-12">
@@ -164,45 +173,45 @@
       <h2>我们评什么</h2>
       <p>Sports Trill 评估 <strong>体育声音</strong> — 分析师、tipsters、评论员、战术作家、退役球员评论员 — 在 6 个独立维度上:</p>
       <ul>
-        <li><strong>Accuracy Discipline</strong> — Prediction record, ROI to flat stake, cross-season consistency, closing-line value.</li>
-        <li><strong>Analytical Depth</strong> — Tactical analysis substance, evidence-based reasoning, system-level thinking.</li>
-        <li><strong>Intellectual Honesty</strong> — Owns missed predictions; doesn't edit posts after kickoff; updates frameworks publicly.</li>
-        <li><strong>Educational Value</strong> — Primers, explainers, pedagogical depth that helps followers learn.</li>
-        <li><strong>Community Care</strong> — Discloses affiliate relationships, no pushing degen plays, calls out integrity issues.</li>
-        <li><strong>Entertainment & Engagement</strong> — Holds attention without tribalism, fake outrage, or empty hype.</li>
+        <li><strong>Accuracy Discipline</strong> — 预测记录、平 stake 的 ROI、跨赛季一致性、closing-line value。</li>
+        <li><strong>Analytical Depth</strong> — 战术分析实质、基于证据的推理、系统层级思考。</li>
+        <li><strong>Intellectual Honesty</strong> — 认错的预测;不在开赛后改帖子;错了公开更新框架。</li>
+        <li><strong>Educational Value</strong> — Primer、explainer、帮助 follower 学习的教学深度。</li>
+        <li><strong>Community Care</strong> — 披露 affiliate 关系、不推 degen plays、看到 integrity 问题会指出。</li>
+        <li><strong>Entertainment & Engagement</strong> — 抓住注意力但不靠部落主义、假愤怒或空炒作。</li>
       </ul>
 
       <h2>我们不评什么</h2>
-      <p>We don't evaluate <strong>players, teams, or coaches</strong>. They are the subjects of coverage, not the voices doing the coverage. A player page (like <a href="player-messi.html" class="text-[#9c2516] underline">Messi</a>) tells you which 位已评级声音 are currently covering that player — not a Star rating of the player themselves. FIFA already does player ratings. We don't.</p>
+      <p>我们不评 <strong>球员、球队或教练</strong>。他们是被报道的主体,不是做报道的声音。球员页(如 <a href="player-messi.html" class="text-[#9c2516] underline">Messi</a>)告诉你哪些已评级声音目前在 cover 这位球员 — 而不是球员本身的 Star 评级。FIFA 已经在做球员评级。我们不做。</p>
 
       <h2>Star 如何获得</h2>
-      <p>The composite of the six dimensions determines the Star 等级 (★ to ★★★), but the precise composite number is never public. Stars are awarded by the Sentinel network after independent review across at least one full competition or season. Re-rated quarterly.</p>
+      <p>6 个维度的综合决定 Star 等级(★ 到 ★★★),但具体综合分数永不公开。Star 由 Sentinel 网络在至少一个完整赛事或赛季独立评审后授予。每季度复评。</p>
       <ul>
-        <li><strong>★★★</strong> Distinguished across multiple dimensions, with a verifiable public record spanning multiple competitions.</li>
-        <li><strong>★★</strong> Distinguished in at least one dimension, with a meaningful track record.</li>
-        <li><strong>★</strong> Promising — voices being tracked with a developing record.</li>
-        <li><strong>Unrated</strong> — surfaced via nomination but not yet reviewed.</li>
+        <li><strong>★★★</strong> 多个维度 Distinguished,有跨多个赛事可验证的公开记录。</li>
+        <li><strong>★★</strong> 至少一个维度 Distinguished,有 meaningful 战绩。</li>
+        <li><strong>★</strong> 有潜力 — 正在追踪、战绩在累积的声音。</li>
+        <li><strong>未评级</strong> — 通过提名 surface,尚未评审。</li>
       </ul>
 
       <h2>Sentinel 是谁</h2>
-      <p>Anonymous, vetted, staked reviewers — Sports Trill's inspectorate. Each Sentinel brings either deep tactical expertise, professional betting/quant background, or sport-specific media experience. They contribute the human-judgement layer behind every rating. Sentinels cannot bet on or trade against the voices they review (the Moody's principle).</p>
+      <p>匿名、经审核、已 stake 的评审员 — Sports Trill 的 inspector 队伍。每位 Sentinel 带来深度战术专业、职业博彩/量化背景或运动专属媒体经验。他们为每个评级贡献人工判断层。Sentinel 不能下注或对赌他们评审的声音(穆迪原则)。</p>
 
       <h2>预测如何 resolved</h2>
       <p>Receipts 账本里每个预测都是:</p>
       <ul>
-        <li><strong>Timestamped</strong> before kick-off (or before the event in question)</li>
-        <li><strong>Resolved</strong> by an observable outcome — match result, tournament result, season-end statistic, or visible pattern</li>
-        <li><strong>Counter-take attached</strong> — predictions without an explicit minority position carry less weight</li>
-        <li><strong>仓位-noted</strong> for betting calls (flat 1u baseline)</li>
+        <li><strong>开赛前已有时间戳</strong>(或事件发生前)</li>
+        <li><strong>由可观测结果 resolved</strong> — 比赛结果、赛事结果、赛季末统计或可见 pattern</li>
+        <li><strong>附 counter-take</strong> — 没有明确少数派立场的预测权重更低</li>
+        <li><strong>注明 stake</strong> 用于博彩 calls(平 1u 基线)</li>
       </ul>
-      <p>Calls that can't be cleanly resolved (e.g. vague long-term takes) stay in Receipts but don't enter the editorial Best Calls list until they render.</p>
+      <p>不能干净 resolve 的 calls(如模糊的长期 takes)留在 Receipts,在 render 之前不进编辑部的 Best Calls 列表。</p>
 
       <h2>独立性</h2>
-      <p>The Moody's principle: <strong>voices don't pay to be evaluated</strong>. Sports Trill makes money from the follower side (subscriptions, audit, premium tools), not from the voices being rated. Sentinels can't bet on or transact around the calls they review. This is the same independence model as Crypto Trill, and it's the reason a designation here means more than a leaderboard ranking elsewhere.</p>
+      <p>穆迪原则:<strong>声音不为评估付费</strong>。Sports Trill 从 follower 端赚钱(订阅、审计、高级工具),不从被评级的声音。Sentinel 不能在他们评审的 calls 上下注或交易。这跟 Crypto Trill 同样的独立性模型,也是这里的 designation 比别处的排行榜位次更有意义的原因。</p>
 
       <h2>我们发布什么、不发布什么</h2>
-      <p><strong>Public:</strong> Star designation, dimension distinctions, ROI summaries, resolved-prediction ledger, editorial Best Calls coverage.</p>
-      <p><strong>Not public:</strong> Underlying numerical scores, internal Sentinel notes, the ranking algorithm weights. Scores invite manipulation; designations invite trust.</p>
+      <p><strong>公开:</strong>Star designation、维度 distinction、ROI 摘要、resolved 预测账本、Best Calls 编辑报道。</p>
+      <p><strong>不公开:</strong>底层数字分数、Sentinel 内部备注、ranking 算法权重。分数招来操纵;designation 招来信任。</p>
 
     </section>
 

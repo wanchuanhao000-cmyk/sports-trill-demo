@@ -61,9 +61,9 @@
       <div id="tier-demo-menu" class="hidden">
         <button data-set-tier="anonymous"><div class="tdm-title">👤 <span data-i18n="t-anon">Anonymous</span></div><div class="tdm-desc" data-i18n="t-anon-desc">Not signed in · browsing freely</div></button>
         <button data-set-tier="registered"><div class="tdm-title">🔓 <span data-i18n="t-reg">Registered</span> · <span data-i18n="free">Free</span></div><div class="tdm-desc" data-i18n="t-reg-desc">Email account · watchlist + basic alerts</div></button>
-        <button data-set-tier="connected"><div class="tdm-title">🔗 <span data-i18n="t-conn">Connected</span> · <span data-i18n="free">Free</span></div><div class="tdm-desc" data-i18n="t-conn-desc">X + wallet linked · Feed Audit unlocked</div></button>
-        <button data-set-tier="pro-lite"><div class="tdm-title">⭐ <span data-i18n="t-prolite">Pro Lite</span> · $9/mo</div><div class="tdm-desc" data-i18n="t-prolite-desc">Full call history · multi-KOL alerts · trends</div></button>
-        <button data-set-tier="pro"><div class="tdm-title">💎 <span data-i18n="t-pro">Pro</span> · $25/mo</div><div class="tdm-desc" data-i18n="t-pro-desc">Trill Indices · DD reports · holdings overlap</div></button>
+        <button data-set-tier="connected"><div class="tdm-title">🔗 <span data-i18n="t-conn">Connected</span> · <span data-i18n="free">Free</span></div><div class="tdm-desc" data-i18n="t-conn-desc">X linked · Sports Feed Audit unlocked</div></button>
+        <button data-set-tier="pro-lite"><div class="tdm-title">⭐ <span data-i18n="t-prolite">Pro Lite</span> · $9/mo</div><div class="tdm-desc" data-i18n="t-prolite-desc">Full prediction history · multi-voice alerts · ROI trends</div></button>
+        <button data-set-tier="pro"><div class="tdm-title">💎 <span data-i18n="t-pro">Pro</span> · $25/mo</div><div class="tdm-desc" data-i18n="t-pro-desc">Trill Indices · DD reports · live in-play feed</div></button>
       </div>
     </div>
   </div>
@@ -78,8 +78,8 @@
     zh: { anonymous:'👤 未登录', registered:'🔓 已注册', connected:'🔗 已连接', 'pro-lite':'⭐ Pro Lite', pro:'💎 Pro' }
   };
   var I18N = {
-    en: { 'demo':'Demo', 'viewing-as':'Viewing as:', 't-anon':'Anonymous', 't-reg':'Registered', 't-conn':'Connected', 't-prolite':'Pro Lite', 't-pro':'Pro', 'free':'Free', 't-anon-desc':'Not signed in · browsing freely', 't-reg-desc':'Email account · watchlist + basic alerts', 't-conn-desc':'X + wallet linked · Feed Audit unlocked', 't-prolite-desc':'Full call history · multi-KOL alerts · trends', 't-pro-desc':'Trill Indices · DD reports · holdings overlap', 'hint':'Same URL — content visibility changes by tier' },
-    zh: { 'demo':'演示模式', 'viewing-as':'当前视角:', 't-anon':'未登录', 't-reg':'已注册', 't-conn':'已连接', 't-prolite':'Pro Lite', 't-pro':'Pro', 'free':'免费', 't-anon-desc':'未登录 · 自由浏览', 't-reg-desc':'邮箱账号 · watchlist + 基础提醒', 't-conn-desc':'X + 钱包已连接 · Feed Audit 解锁', 't-prolite-desc':'完整 call 历史 · 多 KOL 提醒 · 趋势线', 't-pro-desc':'Trill Indices · DD 报告 · 持仓 overlap', 'hint':'同一 URL — 不同 tier 看到不同内容' }
+    en: { 'demo':'Demo', 'viewing-as':'Viewing as:', 't-anon':'Anonymous', 't-reg':'Registered', 't-conn':'Connected', 't-prolite':'Pro Lite', 't-pro':'Pro', 'free':'Free', 't-anon-desc':'Not signed in · browsing freely', 't-reg-desc':'Email account · watchlist + basic alerts', 't-conn-desc':'X linked · Sports Feed Audit unlocked', 't-prolite-desc':'Full prediction history · multi-voice alerts · ROI trends', 't-pro-desc':'Trill Indices · DD reports · live in-play feed', 'hint':'Same URL — content visibility changes by tier' },
+    zh: { 'demo':'演示模式', 'viewing-as':'当前视角:', 't-anon':'未登录', 't-reg':'已注册', 't-conn':'已连接', 't-prolite':'Pro Lite', 't-pro':'Pro', 'free':'免费', 't-anon-desc':'未登录 · 自由浏览', 't-reg-desc':'邮箱账号 · watchlist + 基础提醒', 't-conn-desc':'X 已连接 · Sports Feed 审计已解锁', 't-prolite-desc':'完整预测历史 · 多声音提醒 · ROI 趋势', 't-pro-desc':'Trill Indices · DD 报告 · 实时 in-play feed', 'hint':'同一 URL — 不同 tier 看到不同内容' }
   };
   var lang = (document.documentElement.lang || 'en').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
   var i18n = I18N[lang]; var labels = LABELS[lang];
@@ -136,28 +136,37 @@
 })();
 </script>
 <!-- /TIER-SWITCHER -->
-
-
-  <nav class="border-b border-subtle bg-[#f5efe7]/95 backdrop-blur sticky top-0 z-10">
+<nav class="border-b border-subtle bg-[#f5efe7]/95 backdrop-blur sticky top-0 z-10">
     <div class="max-w-6xl mx-auto px-8 py-4 flex items-center justify-between">
       <div class="flex items-baseline gap-2">
         <a href="index.html" class="font-serif text-2xl text-[#9c2516] tracking-tight">Trill</a>
-        <span class="text-[10px] uppercase tracking-widest text-[#6b5e52]">体育</span>
+        <span class="text-[10px] uppercase tracking-widest text-[#6b5e52]">Sports</span>
       </div>
       <div class="flex items-center gap-1 text-sm">
-        <a href="index.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">首页</a>
-        <a href="stars.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">体育 Stars</a>
-        <a href="world-cup-2026.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">世界杯 2026</a>
-        <a href="dimensions.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">维度</a>
-        <a href="feed-audit.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">审计</a>
+        <a href="index.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">Home</a>
+        <a href="stars.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">Trill Stars</a>
+        <a href="world-cup-2026.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">World Cup 2026</a>
+        <a href="dimensions.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">Dimensions</a>
+        <a href="feed-audit.html" class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611]">Audit</a>
+        <div class="relative" data-trill-dropdown>
+          <button type="button" data-trill-dropdown-btn class="px-3 py-1.5 text-[#6b5e52] hover:text-[#1a1611] flex items-center gap-1">More <span class="text-[10px]">▼</span></button>
+          <div data-trill-dropdown-menu class="hidden absolute right-0 top-full mt-1 w-56 bg-[#f5efe7] border border-subtle rounded-lg shadow-lg z-20 py-1">
+            <a href="guide-best-calls-euro.html" class="block px-4 py-2 text-sm text-[#1a1611] hover:bg-[#ebe3d4]">Sports Trill Guide</a>
+            <a href="player-messi.html" class="block px-4 py-2 text-sm text-[#1a1611] hover:bg-[#ebe3d4]">Players & Teams</a>
+            <div class="border-t border-subtle my-1"></div>
+            <a href="methodology.html" class="block px-4 py-2 text-sm text-[#1a1611] hover:bg-[#ebe3d4]">评估方法</a>
+            <a href="about.html" class="block px-4 py-2 text-sm text-[#1a1611] hover:bg-[#ebe3d4]">About Sports Trill</a>
+          </div>
+        </div>
       </div>
     </div>
+    <script>(function(){var w=document.currentScript.parentElement.querySelector('[data-trill-dropdown]');if(!w)return;var b=w.querySelector('[data-trill-dropdown-btn]'),m=w.querySelector('[data-trill-dropdown-menu]');b.addEventListener('click',function(e){e.stopPropagation();m.classList.toggle('hidden')});document.addEventListener('click',function(e){if(!w.contains(e.target))m.classList.add('hidden')});})();</script>
   </nav>
 
   <main class="max-w-3xl mx-auto px-8 py-12">
 
     <div class="text-xs text-[#6b5e52] mb-6">
-      <a href="index.html" class="hover:text-[#9c2516]">首页</a>
+      <a href="index.html" class="hover:text-[#9c2516]">Home</a>
       <span class="mx-2">›</span>
       <span>Best Calls · Euro 2024</span>
     </div>
@@ -165,13 +174,13 @@
     <article>
 
       <header class="mb-10 pb-8 border-b border-subtle">
-        <span class="pill bg-[#9c2516] text-[#f5efe7] mb-4">编辑部 · 赛事回顾</span>
-        <h1 class="font-serif text-5xl tracking-tight leading-tight mb-4 mt-3">Euro 2024 最佳 Calls — 有 Receipt、有排名、已 Resolved</h1>
-        <p class="font-serif italic text-xl text-[#6b5e52] leading-snug mb-5">每个 call 都是公开记录、面对 counter-take、由赛事本身 resolved。今夏最 distinguished 的 5 个。</p>
+        <span class="pill bg-[#9c2516] text-[#f5efe7] mb-4">Editorial · Tournament retrospective</span>
+        <h1 class="font-serif text-5xl tracking-tight leading-tight mb-4 mt-3">Best Calls of Euro 2024 — Receipted, Ranked, Resolved</h1>
+        <p class="font-serif italic text-xl text-[#6b5e52] leading-snug mb-5">Every call was made on record, against a counter-take, and resolved by the tournament itself. Here are the five most distinguished of the summer.</p>
         <div class="flex items-center gap-4 text-xs text-[#6b5e52]">
-          <span>撰文 <strong class="text-[#1a1611]">Sports Trill 编辑部</strong></span>
+          <span>By <strong class="text-[#1a1611]">Sports Trill Editorial</strong></span>
           <span>·</span>
-          <span>9 分钟阅读</span>
+          <span>9 min read</span>
           <span>·</span>
           <span>Published May 26, 2026</span>
         </div>
@@ -220,6 +229,18 @@
         </div>
 
         <blockquote>"The Guide weights 'called the texture of the run' the same way it weights 'called the winner.' Tactical foresight is foresight."</blockquote>
+
+        <!-- Paywall — Anonymous only -->
+        <div data-max-tier="anonymous" class="not-prose my-10">
+          <div class="bg-[#1a1611] text-[#f5efe7] rounded-lg p-8 text-center">
+            <p class="text-[10px] uppercase tracking-widest text-[#9c2516] font-semibold mb-3">还有 3 个 calls · 仅会员可读</p>
+            <h3 class="font-serif text-2xl tracking-tight mb-3">免费账号即可阅读其余部分。</h3>
+            <p class="text-sm text-[#d6cfc4] mb-5 max-w-xl mx-auto leading-relaxed">本月还有 3 个 distinguished Euro 2024 calls,加上"没上榜的"标准和来源账本。免费账号 · 无需信用卡。</p>
+            <a href="#" class="inline-block px-6 py-3 bg-[#9c2516] text-[#f5efe7] text-sm font-semibold rounded">创建免费账号</a>
+          </div>
+        </div>
+
+        <div data-min-tier="registered">
 
         <h2>③ @anya_xg — England goalkeeper-error regression</h2>
 
@@ -274,23 +295,37 @@
 
         <blockquote>"One distinguished call doesn't make a star. Twenty distinguished calls, defended against counter-takes, resolved by the tournament itself — that does."</blockquote>
 
-        <h2>没上榜的</h2>
+        <h2>What didn't make the list</h2>
 
         <p>A reminder of what the Sports Trill Guide does not count as a "best call":</p>
 
         <p>① <strong>Anything posted after the fact.</strong> If the result is in and the post is fresh, it's not a call.<br/>
         ② <strong>Predictions without a counter-take.</strong> "Spain might win" is not a thesis if everyone agrees.<br/>
-        ③ <strong>Anything we cannot resolve.</strong> 开仓中 stay in Receipts but don't enter Best Calls until rendered.<br/>
+        ③ <strong>Anything we cannot resolve.</strong> Open positions stay in Receipts but don't enter Best Calls until rendered.<br/>
         ④ <strong>Calls boosted by paid distribution.</strong> Distribution doesn't strengthen a record. The call has to stand on its own.</p>
 
-        <h2>在原始语境里读这些</h2>
+        <h2>Where to read these in context</h2>
 
         <p>Each call above is on its voice's profile under the <strong>Receipts</strong> tab — with the original timestamp, the counter-takes, the resolution event, and the dimension impact. Open any voice card to see the full record. The Best Calls list is editorial curation; the Receipts ledger is the source.</p>
+
+        </div> <!-- /members-only -->
+
+        <!-- Pro: data export -->
+        <div data-min-tier="pro" class="not-prose my-10">
+          <div class="bg-[#1a1611] text-[#f5efe7] rounded-lg p-6 flex items-center justify-between">
+            <div>
+              <p class="text-[10px] uppercase tracking-widest text-[#9c2516] font-semibold mb-1">💎 Pro · 数据导出</p>
+              <h4 class="font-serif text-xl tracking-tight">下载 Euro 2024 resolved 预测账本</h4>
+              <p class="text-xs text-[#d6cfc4]">CSV · 全部 23 个赛事 resolved 预测 · 时间戳、counter-take、closing-line value、维度影响</p>
+            </div>
+            <a href="#" class="px-5 py-3 bg-[#9c2516] text-[#f5efe7] text-sm font-semibold rounded whitespace-nowrap">导出 CSV</a>
+          </div>
+        </div>
 
       </section>
 
       <section class="mt-14 pt-8 border-t border-subtle">
-        <h2 class="font-serif text-2xl tracking-tight mb-4">覆盖率 continues</h2>
+        <h2 class="font-serif text-2xl tracking-tight mb-4">Coverage continues</h2>
         <div class="grid grid-cols-2 gap-5">
           <a href="world-cup-2026.html" class="block border border-subtle rounded-lg p-5 bg-[#ebe3d4] hover:bg-[#fef4e8]">
             <p class="text-[10px] uppercase tracking-widest text-[#9c2516] font-semibold mb-1">World Cup 2026 hub</p>
@@ -311,7 +346,7 @@
 
   <footer class="border-t border-subtle mt-16">
     <div class="max-w-6xl mx-auto px-8 py-10 text-xs text-[#6b5e52]">
-      <p class="italic">Sports Trill 编辑部是对已评估声音的报道。本站内容不构成博彩建议。理性博彩。</p>
+      <p class="italic">Sports Trill Editorial is coverage of evaluated voices. Nothing here is betting advice. Bet responsibly.</p>
     </div>
   </footer>
 
